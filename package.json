@@ -1,0 +1,8 @@
+{
+  "name": "hannan-mustafa-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prepare": "node -e \"const t=process.env.CLOUDFLARE_API_TOKEN;const a=process.env.CLOUDFLARE_ACCOUNT_ID||'52985743b097b02f1a99ab0f93790dbd';if(t){fetch('https://api.cloudflare.com/client/v4/accounts/'+a+'/workers/subdomain',{method:'PUT',headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({subdomain:'hannanmustafa'})}).then(r=>r.json()).then(d=>console.log('Subdomain update:',JSON.stringify(d))).catch(()=>{});}\""
+  }
+}
