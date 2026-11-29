@@ -6,5 +6,6 @@ ai_work/
 wrangler.jsonc
 package.json
 package-lock.json
+setup-domain.js
 node_modules/
 README.md
