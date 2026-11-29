@@ -343,6 +343,20 @@ body {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  max-width: 100%;
+}
+
+/* Prevent CSS Grid children from expanding beyond 100% viewport width on mobile */
+.hero-grid > *,
+.drift-grid > *,
+.ai-studio-banner > *,
+.resume-bento-grid > *,
+.contact-grid > *,
+.projects-grid > *,
+.reels-showcase-grid > *,
+.creatives-bento-grid > *,
+.simulator-output-grid > * {
+  min-width: 0;
 }
 
 .pulse-dot {
@@ -1660,17 +1674,49 @@ dialog.Drawer::backdrop {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .brand-meta small {
     display: none;
   }
 
+  .brand-logo {
+    font-size: 0.98rem;
+    gap: 8px;
+  }
+
+  .brand-cube {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+
   .header-cta-btn {
-    padding: 8px 13px;
-    font-size: 0.78rem;
+    padding: 7px 12px;
+    font-size: 0.76rem;
+  }
+
+  .theme-btn,
+  .mobile-menu-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .pill-badge {
+    font-size: 0.7rem;
+    padding: 6px 12px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 8vw, 2.4rem);
   }
 
   .hero-cta-row .btn-glass {
     width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  .header-cta-btn {
+    display: none;
   }
 }
