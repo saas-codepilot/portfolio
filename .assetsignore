@@ -1,0 +1,7 @@
+ai_work/
+.git/
+.gitignore
+.cfignore
+.assetsignore
+wrangler.jsonc
+README.md
