@@ -245,6 +245,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
+      if (typeof window.resetMobileProjectDeck === 'function') {
+        window.resetMobileProjectDeck();
+      }
+
       if (shouldScroll) {
         try {
           selectedTab.scrollIntoView({
@@ -607,6 +611,409 @@ document.addEventListener('DOMContentLoaded', () => {
         emailBtn.innerHTML = originalHTML;
       }
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. MOBILE 4-WAY SWIPE STACKED CARD DRAWER DECK (#projects)
+        Stack cards like a drawer on mobile (<= 768px); swipe Up, Down, Left,
+        or Right to throw the front card in that direction and reveal the next.
+        Shows Reset Projects & Go Down buttons after the final card.
+     ------------------------------------------------------------------------ */
+  const deckCounterText = document.getElementById('deck-counter-text');
+  const deckPrevBtn = document.getElementById('deck-prev-btn');
+  const deckNextBtn = document.getElementById('deck-next-btn');
+  const deckResetBtn = document.getElementById('deck-reset-btn');
+  const deckCompleteBox = document.getElementById('mobile-deck-complete');
+  const deckCompleteTitle = document.getElementById('deck-complete-title');
+  let deckIndex = 0;
+
+  function getActiveDeckGrid() {
+    const activePanel = document.querySelector(
+      '.tabpanels-stage > [role="tabpanel"]:not([hidden])'
+    );
+    return activePanel ? activePanel.querySelector('.projects-grid') : null;
+  }
+
+  function syncMobileDeck(preserveExitOnIndex = -1) {
+    const isMobileDeck = window.innerWidth <= 768;
+    const allGrids = document.querySelectorAll('.projects-grid');
+
+    if (!isMobileDeck) {
+      if (deckCompleteBox) deckCompleteBox.hidden = true;
+      for (const grid of allGrids) {
+        grid.classList.remove('is-deck-finished');
+        for (const card of grid.querySelectorAll('.project-glass-card')) {
+          delete card.dataset.stackPos;
+          delete card.dataset.swipeExit;
+          card.style.transform = '';
+          card.style.opacity = '';
+        }
+      }
+      return;
+    }
+
+    const grid = getActiveDeckGrid();
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.project-glass-card'));
+    const total = cards.length;
+
+    if (deckIndex >= total) {
+      grid.classList.add('is-deck-finished');
+      if (deckCompleteBox) deckCompleteBox.hidden = false;
+      if (deckCompleteTitle) {
+        deckCompleteTitle.textContent = `All ${total} Live Projects Explored!`;
+      }
+      if (deckCounterText) {
+        deckCounterText.textContent = `Done (${total} / ${total})`;
+      }
+      if (deckPrevBtn) deckPrevBtn.disabled = total === 0;
+      if (deckNextBtn) deckNextBtn.disabled = true;
+      return;
+    }
+
+    grid.classList.remove('is-deck-finished');
+    if (deckCompleteBox) deckCompleteBox.hidden = true;
+
+    if (deckCounterText) {
+      deckCounterText.textContent = `Card ${deckIndex + 1} of ${total}`;
+    }
+    if (deckPrevBtn) deckPrevBtn.disabled = deckIndex <= 0;
+    if (deckNextBtn) deckNextBtn.disabled = false;
+
+    cards.forEach((card, idx) => {
+      card.style.transform = '';
+      card.style.opacity = '';
+
+      if (idx < deckIndex) {
+        if (idx !== preserveExitOnIndex) {
+          delete card.dataset.swipeExit;
+          card.dataset.stackPos = 'hidden';
+        }
+      } else if (idx === deckIndex) {
+        delete card.dataset.swipeExit;
+        card.dataset.stackPos = '0';
+      } else if (idx === deckIndex + 1) {
+        delete card.dataset.swipeExit;
+        card.dataset.stackPos = '1';
+      } else if (idx === deckIndex + 2) {
+        delete card.dataset.swipeExit;
+        card.dataset.stackPos = '2';
+      } else {
+        delete card.dataset.swipeExit;
+        card.dataset.stackPos = 'hidden';
+      }
+    });
+  }
+
+  function advanceDeckWithDirection(direction = 'left') {
+    const grid = getActiveDeckGrid();
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.project-glass-card'));
+    if (deckIndex >= cards.length) return;
+
+    const frontCard = cards[deckIndex];
+    const exitingIdx = deckIndex;
+    if (frontCard) {
+      frontCard.style.transform = '';
+      frontCard.dataset.swipeExit = direction;
+      delete frontCard.dataset.stackPos;
+    }
+
+    deckIndex += 1;
+    syncMobileDeck(exitingIdx);
+  }
+
+  window.resetMobileProjectDeck = () => {
+    deckIndex = 0;
+    const grid = getActiveDeckGrid();
+    if (grid) {
+      for (const card of grid.querySelectorAll('.project-glass-card')) {
+        delete card.dataset.swipeExit;
+      }
+    }
+    syncMobileDeck();
+  };
+
+  if (deckNextBtn) {
+    deckNextBtn.addEventListener('click', () => advanceDeckWithDirection('left'));
+  }
+
+  if (deckPrevBtn) {
+    deckPrevBtn.addEventListener('click', () => {
+      if (deckIndex > 0) {
+        deckIndex -= 1;
+        syncMobileDeck();
+      }
+    });
+  }
+
+  if (deckResetBtn) {
+    deckResetBtn.addEventListener('click', () => {
+      window.resetMobileProjectDeck();
+    });
+  }
+
+  // Attach 4-Way Swipe (Up, Down, Left, Right) Pointer Gestures to Project Cards
+  for (const card of document.querySelectorAll('.project-glass-card')) {
+    let startX = 0;
+    let startY = 0;
+    let currentDx = 0;
+    let currentDy = 0;
+    let dragging = false;
+    let activePointerId = null;
+
+    card.addEventListener('pointerdown', (e) => {
+      if (window.innerWidth > 768) return;
+      if (card.dataset.stackPos !== '0') return;
+      // Allow Case Study and Live Website buttons inside the card to be tapped directly
+      if (e.target.closest('a, button')) return;
+
+      startX = e.clientX;
+      startY = e.clientY;
+      currentDx = 0;
+      currentDy = 0;
+      dragging = true;
+      activePointerId = e.pointerId;
+      card.classList.add('is-dragging');
+      try {
+        card.setPointerCapture(e.pointerId);
+      } catch {}
+    });
+
+    card.addEventListener('pointermove', (e) => {
+      if (!dragging || e.pointerId !== activePointerId) return;
+      currentDx = e.clientX - startX;
+      currentDy = e.clientY - startY;
+      const rot = (currentDx * 0.055).toFixed(2);
+      card.style.transform = `translate3d(${currentDx.toFixed(1)}px, ${currentDy.toFixed(1)}px, 0) rotate(${rot}deg)`;
+    });
+
+    function finishCardSwipe(e) {
+      if (!dragging || (e && e.pointerId !== activePointerId)) return;
+      dragging = false;
+      card.classList.remove('is-dragging');
+      try {
+        if (activePointerId !== null) card.releasePointerCapture(activePointerId);
+      } catch {}
+      activePointerId = null;
+
+      const distance = Math.hypot(currentDx, currentDy);
+      if (distance > 46) {
+        const direction =
+          Math.abs(currentDx) >= Math.abs(currentDy)
+            ? currentDx >= 0
+              ? 'right'
+              : 'left'
+            : currentDy >= 0
+              ? 'down'
+              : 'up';
+        advanceDeckWithDirection(direction);
+      } else {
+        card.style.transform = '';
+      }
+    }
+
+    card.addEventListener('pointerup', finishCardSwipe);
+    card.addEventListener('pointercancel', finishCardSwipe);
+  }
+
+  syncMobileDeck();
+  window.addEventListener('resize', () => syncMobileDeck(), { passive: true });
+
+  /* ------------------------------------------------------------------------
+     10. DRIFT MOBILE "READ MORE" DISCLOSURE (`search-hidden-content`)
+         & FULL-SCREEN APP UI IMAGE LIGHTBOX (`dialog` & `light-dismiss-a-dialog`)
+     ------------------------------------------------------------------------ */
+  const driftReadmoreBtn = document.getElementById('drift-readmore-btn');
+  const driftReadmoreText = document.getElementById('drift-readmore-text');
+  const driftReadmoreArrow = document.getElementById('drift-readmore-arrow');
+  const driftMoreSpecs = document.getElementById('drift-more-specs');
+  let driftExpandedMobile = false;
+
+  function setDriftSpecsState(expanded) {
+    driftExpandedMobile = expanded;
+    if (!driftMoreSpecs || !driftReadmoreBtn) return;
+
+    if (window.innerWidth > 768 || expanded) {
+      driftMoreSpecs.removeAttribute('hidden');
+      driftReadmoreBtn.setAttribute('aria-expanded', 'true');
+      if (driftReadmoreText) {
+        driftReadmoreText.textContent = 'Show Less Architecture & Features';
+      }
+      if (driftReadmoreArrow) driftReadmoreArrow.textContent = '↑';
+    } else {
+      driftMoreSpecs.setAttribute('hidden', 'until-found');
+      driftReadmoreBtn.setAttribute('aria-expanded', 'false');
+      if (driftReadmoreText) {
+        driftReadmoreText.textContent = 'Read More Architecture & 4 Core Features';
+      }
+      if (driftReadmoreArrow) driftReadmoreArrow.textContent = '↓';
+    }
+  }
+
+  if (driftReadmoreBtn && driftMoreSpecs) {
+    setDriftSpecsState(false);
+
+    driftReadmoreBtn.addEventListener('click', () => {
+      setDriftSpecsState(!driftExpandedMobile);
+    });
+
+    // MANDATORY (modern-web-guidance `search-hidden-content`):
+    // Synchronize aria-expanded state when browser Find-in-Page reveals hidden="until-found"
+    driftMoreSpecs.addEventListener('beforematch', () => {
+      setDriftSpecsState(true);
+    });
+
+    window.addEventListener(
+      'resize',
+      () => {
+        setDriftSpecsState(driftExpandedMobile);
+      },
+      { passive: true }
+    );
+  }
+
+  // Fallback for browsers that do not support `onbeforematch` / `hidden="until-found"`
+  if (!('onbeforematch' in HTMLElement.prototype)) {
+    document.querySelectorAll('#drift-more-specs[hidden="until-found"]').forEach((el) => {
+      el.removeAttribute('hidden');
+      if (driftReadmoreBtn) driftReadmoreBtn.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  // Full-Screen High-Res Image Lightbox for Drift App UI (and Tappable Previews)
+  const lightboxDialog = document.getElementById('image-lightbox-dialog');
+  const lightboxImg = document.getElementById('lightbox-dialog-img');
+  const lightboxTitle = document.getElementById('lightbox-dialog-title');
+  const lightboxCaption = document.getElementById('lightbox-dialog-caption');
+  const driftImageTrigger = document.getElementById('drift-image-trigger');
+
+  if (lightboxDialog) {
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      lightboxDialog.addEventListener('click', (event) => {
+        if (event.target !== lightboxDialog) return;
+        const rect = lightboxDialog.getBoundingClientRect();
+        const isInside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!isInside) lightboxDialog.close();
+      });
+    }
+
+    function openImageLightbox(src, title, caption) {
+      if (lightboxImg && src) {
+        lightboxImg.src = src;
+        lightboxImg.alt = title || 'Full resolution preview';
+      }
+      if (lightboxTitle && title) lightboxTitle.textContent = title;
+      if (lightboxCaption) lightboxCaption.textContent = caption || '';
+      lightboxDialog.showModal();
+    }
+
+    if (driftImageTrigger) {
+      const triggerDriftLightbox = () => {
+        openImageLightbox(
+          driftImageTrigger.dataset.lightboxSrc,
+          driftImageTrigger.dataset.lightboxTitle,
+          driftImageTrigger.dataset.lightboxCaption
+        );
+      };
+
+      driftImageTrigger.addEventListener('click', triggerDriftLightbox);
+      driftImageTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerDriftLightbox();
+        }
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     11. MOBILE AI VIDEO REELS CAROUSEL CONTROLS & FLOATING BACK-TO-TOP
+     ------------------------------------------------------------------------ */
+  const reelsGrid = document.getElementById('reels-showcase-grid');
+  const reelsPrevBtn = document.getElementById('reels-prev-btn');
+  const reelsNextBtn = document.getElementById('reels-next-btn');
+
+  if (reelsGrid && reelsPrevBtn && reelsNextBtn) {
+    reelsPrevBtn.addEventListener('click', () => {
+      reelsGrid.scrollBy({ left: -240, behavior: 'smooth' });
+    });
+    reelsNextBtn.addEventListener('click', () => {
+      reelsGrid.scrollBy({ left: 240, behavior: 'smooth' });
+    });
+  }
+
+  const backToTopBtn = document.getElementById('back-to-top');
+  const backToTopProgress = document.getElementById('back-to-top-progress');
+  const RING_CIRCUMFERENCE = 138.2;
+
+  if (backToTopBtn) {
+    let scrollTicking = false;
+
+    function updateBackToTop() {
+      scrollTicking = false;
+      const scrollY = window.scrollY || window.pageYOffset;
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      );
+      const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+
+      backToTopBtn.classList.toggle('is-visible', scrollY > 260);
+      if (backToTopProgress) {
+        const offset = RING_CIRCUMFERENCE * (1 - progress);
+        backToTopProgress.style.strokeDashoffset = offset.toFixed(1);
+      }
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateBackToTop);
+        }
+      },
+      { passive: true }
+    );
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotionQuery.matches ? 'instant' : 'smooth'
+      });
+    });
+
+    updateBackToTop();
+  }
+
+  // Fallback for `scroll-entry-exit-effects` in browsers without `animation-timeline: view()`
+  if (
+    !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+    !reducedMotionQuery.matches
+  ) {
+    const revealTargets = document.querySelectorAll(
+      '.section-header, .drift-spotlight, .ai-studio-banner, .simulator-glass-box, .timeline-card, .skill-glass-box, .contact-info-card, .contact-form-card'
+    );
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          }
+        }
+      },
+      { threshold: 0.12 }
+    );
+    for (const el of revealTargets) {
+      el.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+      revealObserver.observe(el);
+    }
   }
 
   /* ------------------------------------------------------------------------

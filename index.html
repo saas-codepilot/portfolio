@@ -29,7 +29,9 @@
   <!-- Floating Spatial Glass Navigation Bar -->
   <header class="site-header">
     <a href="#top" class="brand-logo" aria-label="Hannan Mustafa Portfolio Home">
-      <div class="brand-cube">HM</div>
+      <div class="brand-cube brand-avatar-wrap">
+        <img src="assets/images/hannan-portrait.webp" alt="Hannan Mustafa" width="72" height="72" decoding="async" class="brand-avatar-img">
+      </div>
       <div class="brand-meta">
         <span>Hannan Mustafa</span>
         <small>Web • Shopify • AI Studio</small>
@@ -103,7 +105,23 @@
 
         <!-- Left Column: Headline, Typewriter, CTAs & Spatial Metrics -->
         <div class="hero-copy">
-          <div class="pill-badge">
+          <!-- Mobile Executive Portrait Quick Trust Banner (Visible on Mobile/Tablet) -->
+          <div class="hero-mobile-founder-card">
+            <div class="hero-mobile-portrait-ring">
+              <img src="assets/images/hannan-portrait.webp" alt="Hannan Mustafa — Full-Stack Web & AI Engineer" width="160" height="200" fetchpriority="high" decoding="async">
+              <span class="verified-online-dot" aria-hidden="true"></span>
+            </div>
+            <div class="hero-mobile-founder-meta">
+              <div class="pill-badge" style="margin-bottom: 6px;">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Available • USA, UAE &amp; Remote</span>
+              </div>
+              <strong>Hannan Mustafa</strong>
+              <span>WordPress &amp; Shopify Dev • AI Software &amp; Video Engineer</span>
+            </div>
+          </div>
+
+          <div class="pill-badge hero-desktop-badge">
             <span class="pulse-dot" aria-hidden="true"></span>
             <span>Available for Global Projects • USA, UAE &amp; Remote</span>
           </div>
@@ -157,15 +175,22 @@
               <div class="window-dots" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
-              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan);">hannan-mustafa://spatial-core</span>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan);">hannan-mustafa://executive-core</span>
             </div>
 
             <div class="profile-identity">
-              <div class="avatar-3d-orb">HM</div>
+              <div class="executive-portrait-frame">
+                <img src="assets/images/hannan-portrait.webp" alt="Hannan Mustafa — WordPress, Shopify & AI Engineer" width="220" height="275" fetchpriority="high" decoding="async" class="executive-portrait-img">
+                <span class="portrait-status-pill">● Live</span>
+              </div>
               <div>
                 <h2>Hannan Mustafa</h2>
                 <p>WordPress &amp; Shopify Dev • AI Creative Engineer</p>
-                <span style="font-size: 0.78rem; color: var(--text-muted);">🌐 Remote • Pixarsart Studios (USA &amp; Global Clients)</span>
+                <span style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-top: 4px;">🌐 Remote • Pixarsart Studios (USA &amp; Global Clients)</span>
+                <div class="founder-trust-chips">
+                  <span>✓ Direct Founder Access</span>
+                  <span>✓ Sub-2s Web Speed</span>
+                </div>
               </div>
             </div>
 
@@ -234,6 +259,16 @@
             <button type="button" class="tab-btn" id="tab-all" aria-selected="true" focusgroupstart>All Live Sites (9)</button>
             <button type="button" class="tab-btn" id="tab-wordpress">WordPress &amp; Corporate (6)</button>
             <button type="button" class="tab-btn" id="tab-shopify">Shopify E-Commerce Stores (3)</button>
+          </div>
+
+          <!-- Mobile 4-Way Swipe Stacked Card Drawer Controls (Visible on Mobile <= 768px) -->
+          <div class="mobile-deck-hud" id="mobile-deck-hud" aria-label="Mobile project deck controls">
+            <button type="button" class="deck-nav-btn" id="deck-prev-btn" aria-label="Previous project card">← Prev</button>
+            <div class="deck-status-pill">
+              <span class="deck-counter-badge" id="deck-counter-text">1 / 9</span>
+              <span class="deck-swipe-hint">Swipe card ↕ ↔ any direction</span>
+            </div>
+            <button type="button" class="deck-nav-btn" id="deck-next-btn" aria-label="Next project card">Next →</button>
           </div>
 
           <div class="tabpanels-stage">
@@ -930,6 +965,23 @@
             </div>
 
           </div>
+
+          <!-- Mobile End-of-Deck Card (Appears after swiping through all stacked cards in the active category) -->
+          <div class="mobile-deck-complete" id="mobile-deck-complete" hidden>
+            <div class="glass-card-3d deck-complete-inner">
+              <div class="deck-complete-icon" aria-hidden="true">✨</div>
+              <h3 id="deck-complete-title">All 9 Live Projects Explored!</h3>
+              <p>You have swiped through the entire project drawer in this category. Reset the stack to browse again or jump down to the Drift desktop app.</p>
+              <div class="deck-complete-actions">
+                <button type="button" id="deck-reset-btn" class="btn-glass btn-primary-aurora">
+                  <span>🔄 Reset Projects</span>
+                </button>
+                <a href="#drift-app" id="deck-godown-btn" class="btn-glass">
+                  <span>↓ Go Down to Next Section</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -954,7 +1006,7 @@
 
             <!-- Left Column: Technical Architecture & Achievements -->
             <div>
-              <div class="project-tags" style="margin-bottom: 14px;">
+              <div class="project-tags" style="margin-bottom: 12px;">
                 <span class="tag-chip" style="border-color: var(--accent-violet); color: #c084fc;">C# 97%</span>
                 <span class="tag-chip">.NET 8</span>
                 <span class="tag-chip">WPF &amp; XAML</span>
@@ -963,45 +1015,53 @@
                 <span class="tag-chip">GitHub Actions CI/CD</span>
               </div>
 
-              <h3 style="font-family: var(--font-display); font-size: 1.85rem; margin-bottom: 12px;">
+              <h3 class="drift-headline">
                 Cinematic Ambient Engine &amp; 39+ Real-Time Audio Visualizers
               </h3>
-              <p style="color: var(--text-secondary); font-size: 0.96rem;">
+              <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 14px;">
                 Built from the ground up using structured milestones, feature branches, and automated regression testing — combining a custom media playback engine with low-latency per-application audio capture.
               </p>
 
-              <ul class="drift-feature-list">
-                <li>
-                  <span aria-hidden="true">🎵</span>
-                  <div>
-                    <strong>39+ Visualizer Presets</strong>
-                    Dynamic Island, floating &amp; edge visualizers with per-app audio session capture.
-                  </div>
-                </li>
-                <li>
-                  <span aria-hidden="true">🎬</span>
-                  <div>
-                    <strong>Custom Media Engine</strong>
-                    Crossfade, shuffle, sequential playlists, favorites &amp; offline 4K video caching.
-                  </div>
-                </li>
-                <li>
-                  <span aria-hidden="true">🖥️</span>
-                  <div>
-                    <strong>Native Windows APIs</strong>
-                    Multi-monitor DPI scaling, system tray controls &amp; native screensaver integration.
-                  </div>
-                </li>
-                <li>
-                  <span aria-hidden="true">✅</span>
-                  <div>
-                    <strong>1,600+ Automated Tests</strong>
-                    GitHub Actions CI/CD pipelines with installer validation &amp; crash-safe storage recovery.
-                  </div>
-                </li>
-              </ul>
+              <!-- Mobile Read More Toggle Button (Compliant with modern-web-guidance `search-hidden-content`) -->
+              <button type="button" id="drift-readmore-btn" class="btn-glass btn-sm drift-readmore-btn" aria-expanded="false" aria-controls="drift-more-specs">
+                <span id="drift-readmore-text">Read More Architecture &amp; 4 Core Features</span>
+                <span id="drift-readmore-arrow" aria-hidden="true">↓</span>
+              </button>
 
-              <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+              <div id="drift-more-specs" class="drift-more-specs">
+                <ul class="drift-feature-list">
+                  <li>
+                    <span aria-hidden="true">🎵</span>
+                    <div>
+                      <strong>39+ Visualizer Presets</strong>
+                      Dynamic Island, floating &amp; edge visualizers with per-app audio session capture.
+                    </div>
+                  </li>
+                  <li>
+                    <span aria-hidden="true">🎬</span>
+                    <div>
+                      <strong>Custom Media Engine</strong>
+                      Crossfade, shuffle, sequential playlists, favorites &amp; offline 4K video caching.
+                    </div>
+                  </li>
+                  <li>
+                    <span aria-hidden="true">🖥️</span>
+                    <div>
+                      <strong>Native Windows APIs</strong>
+                      Multi-monitor DPI scaling, system tray controls &amp; native screensaver integration.
+                    </div>
+                  </li>
+                  <li>
+                    <span aria-hidden="true">✅</span>
+                    <div>
+                      <strong>1,600+ Automated Tests</strong>
+                      GitHub Actions CI/CD pipelines with installer validation &amp; crash-safe storage recovery.
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="drift-cta-row">
                 <a href="https://github.com/saas-codepilot/Drift" target="_blank" rel="noopener" class="btn-glass btn-primary-aurora">
                   <span>View Drift Repository on GitHub</span>
                   <span aria-hidden="true">↗</span>
@@ -1020,8 +1080,15 @@
               </div>
             </div>
 
-            <!-- Right Column: Real Drift Windows Desktop Application UI Screenshot -->
-            <div class="drift-visualizer-preview">
+            <!-- Right Column: Real Drift Windows Desktop Application UI Screenshot (Directly Tappable Lightbox Trigger) -->
+            <div class="drift-visualizer-preview"
+              id="drift-image-trigger"
+              role="button"
+              tabindex="0"
+              aria-label="Tap to open full-resolution Drift Windows App UI screenshot"
+              data-lightbox-src="assets/images/sites/driftapp.webp"
+              data-lightbox-title="Drift (.NET 8 / WPF) — Cinematic Windows Desktop App Interface"
+              data-lightbox-caption="Real Windows desktop interface featuring 4K ambient worlds, Dynamic Island audio visualizer, 39+ real-time presets, and per-app audio session capture.">
               <div class="drift-dynamic-island">
                 <div class="eq-bars" aria-hidden="true">
                   <span></span><span></span><span></span><span></span>
@@ -1029,6 +1096,10 @@
                 <span>Drift Windows App • Dynamic Island • 39+ Audio Presets</span>
               </div>
               <img src="assets/images/sites/driftapp.webp" alt="Drift Windows Desktop Application Interface — Cinematic Worlds for Windows" width="1200" height="632" loading="lazy" decoding="async" style="width: 100%; height: auto; display: block;">
+              <div class="drift-zoom-badge">
+                <span aria-hidden="true">🔍</span>
+                <span>Tap Image to View Full Screen</span>
+              </div>
             </div>
 
           </div>
@@ -1095,8 +1166,15 @@
           </div>
         </div>
 
+        <!-- Mobile Compact Reels Carousel Controls (Visible on Mobile <= 768px) -->
+        <div class="mobile-reels-hud" aria-label="AI Video Reels controls">
+          <button type="button" class="deck-nav-btn" id="reels-prev-btn" aria-label="Previous AI video">← Prev</button>
+          <span class="reels-hud-label">🎬 Swipe 6 AI Videos ↔</span>
+          <button type="button" class="deck-nav-btn" id="reels-next-btn" aria-label="Next AI video">Next →</button>
+        </div>
+
         <!-- 6 REAL AI VIDEOS IN 3D SPATIAL PHONE BEZELS (WEB-OPTIMIZED FASTSTART MP4) -->
-        <div class="reels-showcase-grid">
+        <div class="reels-showcase-grid" id="reels-showcase-grid">
 
           <!-- Video 1: Eating & Drinking Sunnah (Google Flow Character) -->
           <article class="glass-card-3d reel-phone-card" data-tilt data-tilt-max="4">
@@ -1509,12 +1587,18 @@
 
           <!-- Left Card: Direct Contact Channels -->
           <div class="glass-card-3d contact-info-card" data-tilt data-tilt-max="4">
-            <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 10px;">
-              Direct Connect Channels
-            </h3>
-            <p style="color: var(--text-secondary); font-size: 0.94rem;">
-              Working across US, UAE, and global time zones. Click any card below to connect immediately.
-            </p>
+            <div class="contact-founder-header">
+              <img src="assets/images/hannan-founder.webp" alt="Hannan Mustafa — Direct Client Consultant" width="140" height="186" loading="lazy" decoding="async" class="contact-founder-img">
+              <div>
+                <span class="pill-badge" style="margin-bottom: 6px; font-size: 0.7rem; padding: 4px 10px;">● Direct Founder Response</span>
+                <h3 style="font-family: var(--font-display); font-size: 1.38rem; margin-bottom: 4px;">
+                  Direct Connect Channels
+                </h3>
+                <p style="color: var(--text-secondary); font-size: 0.88rem;">
+                  Working across US, UAE, and global time zones. Click any card below to connect immediately.
+                </p>
+              </div>
+            </div>
 
             <div class="contact-method-list">
               <a href="https://wa.me/923197034704" target="_blank" rel="noopener" class="contact-method-item">
@@ -1649,6 +1733,45 @@
       </div>
     </div>
   </dialog>
+
+  <!-- ====================================================================
+       FULL-SCREEN HIGH-RES IMAGE LIGHTBOX DIALOG (FOR DRIFT APP UI & PREVIEWS)
+       Compliant with modern-web-guidance `dialog` & `light-dismiss-a-dialog`
+       ==================================================================== -->
+  <dialog id="image-lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <span class="pill-badge" style="margin-bottom: 4px;">🔍 Full-Resolution UI Inspection</span>
+        <h1 id="lightbox-dialog-title">Drift — Windows Desktop Application UI</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn-glass btn-sm" autofocus aria-label="Close full-screen image preview">✕ Close</button>
+      </form>
+    </div>
+    <div class="dialog-body lightbox-dialog-body">
+      <div class="lightbox-img-stage">
+        <img id="lightbox-dialog-img" src="assets/images/sites/driftapp.webp" alt="Full resolution application screenshot" width="1200" height="632" decoding="async">
+      </div>
+      <p id="lightbox-dialog-caption" class="lightbox-caption"></p>
+      <div class="lightbox-footer-actions">
+        <a href="https://github.com/saas-codepilot/Drift" id="lightbox-action-link" target="_blank" rel="noopener" class="btn-glass btn-primary-aurora btn-sm">
+          <span>View Repository on GitHub ↗</span>
+        </a>
+        <form method="dialog">
+          <button type="submit" class="btn-glass btn-sm">Done Inspecting</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Floating Animated Go-To-Top Button with Live SVG Scroll Progress Ring -->
+  <button type="button" id="back-to-top" class="back-to-top-btn" aria-label="Scroll back to top of page" title="Back to Top">
+    <svg class="back-to-top-ring" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
+      <circle class="ring-track" cx="26" cy="26" r="22" fill="none" stroke-width="2.5"></circle>
+      <circle class="ring-progress" id="back-to-top-progress" cx="26" cy="26" r="22" fill="none" stroke-width="2.5" stroke-dasharray="138.2" stroke-dashoffset="138.2"></circle>
+    </svg>
+    <span class="back-to-top-arrow" aria-hidden="true">↑</span>
+  </button>
 
   <!-- Three.js CDN for 3D Spatial Cosmos Background -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
