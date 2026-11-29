@@ -48,12 +48,50 @@
 
     <div class="header-actions">
       <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch to Light Crystal Mode" title="Toggle Spatial Glass Theme">☀️</button>
-      <a href="https://wa.me/923197034704" target="_blank" rel="noopener" class="btn-glass btn-primary-aurora btn-sm">
+      <a href="https://wa.me/923197034704" target="_blank" rel="noopener" class="btn-glass btn-primary-aurora btn-sm header-cta-btn">
         <span>Let's Talk</span>
         <span aria-hidden="true">↗</span>
       </a>
+      <button type="button" id="drawer-open" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
     </div>
   </header>
+
+  <!-- Modern Web Guidance Compliant Navigation Drawer for Tablet & Mobile -->
+  <dialog class="Drawer" id="mobile-nav-drawer" aria-label="Navigation menu">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Mobile Navigation">
+        <div class="drawer-top">
+          <div class="brand-logo">
+            <div class="brand-cube">HM</div>
+            <div class="brand-meta">
+              <span>Hannan Mustafa</span>
+              <small>Web • Shopify • AI Studio</small>
+            </div>
+          </div>
+          <button type="button" id="drawer-close" class="theme-btn" aria-label="Close menu" autofocus>✕</button>
+        </div>
+        <ul class="drawer-nav-list">
+          <li><a href="#projects" class="drawer-link">🌐 Web &amp; Shopify Portfolio</a></li>
+          <li><a href="#drift-app" class="drawer-link">💻 Drift (.NET 8 Desktop App)</a></li>
+          <li><a href="#ai-studio" class="drawer-link">🎬 AI Video &amp; Social Studio</a></li>
+          <li><a href="#experience" class="drawer-link">🎓 Experience &amp; Skills</a></li>
+          <li><a href="#contact" class="drawer-link">🚀 Contact &amp; Direct Brief</a></li>
+        </ul>
+        <div class="drawer-footer">
+          <a href="https://wa.me/923197034704" target="_blank" rel="noopener" class="btn-glass btn-primary-aurora" style="width: 100%;">
+            <span>💬 Chat on WhatsApp</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
 
   <main id="top">
 

@@ -157,82 +157,90 @@ body {
 }
 
 /* ==========================================================================
-   FLOATING SPATIAL GLASS NAVBAR
+   FLOATING SPATIAL GLASS NAVBAR (STRICT SINGLE-LINE LAYOUT)
    ========================================================================== */
 .site-header {
   position: fixed;
-  top: 18px;
+  top: 16px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1280px, calc(100% - 32px));
+  width: min(1280px, calc(100% - 28px));
   z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 12px 24px;
+  gap: 12px;
+  padding: 10px 20px;
   background: var(--surface-glass-strong);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-spatial);
+  flex-wrap: nowrap;
 }
 
 .brand-logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   text-decoration: none;
   color: var(--text-primary);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-cube {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   background: var(--gradient-aurora);
   display: grid;
   place-items: center;
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: #fff;
   box-shadow: 0 0 18px rgba(6, 182, 212, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
 }
 
 .brand-meta {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .brand-meta small {
-  font-size: 0.7rem;
-  font-weight: 500;
+  font-size: 0.66rem;
+  font-weight: 600;
   color: var(--accent-cyan);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   list-style: none;
+  flex-wrap: nowrap;
 }
 
 .nav-links a {
   text-decoration: none;
   color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-weight: 500;
-  padding: 8px 15px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 8px 13px;
   border-radius: var(--radius-pill);
   transition: color 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
 }
 
 .nav-links a:hover,
@@ -244,12 +252,15 @@ body {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
-.theme-btn {
-  width: 40px;
-  height: 40px;
+.theme-btn,
+.mobile-menu-btn {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 1px solid var(--border-glass);
   background: rgba(255, 255, 255, 0.06);
@@ -257,13 +268,19 @@ body {
   cursor: pointer;
   display: grid;
   place-items: center;
-  font-size: 1.05rem;
+  font-size: 1rem;
+  flex-shrink: 0;
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.theme-btn:hover {
+.theme-btn:hover,
+.mobile-menu-btn:hover {
   transform: translateY(-2px);
   border-color: var(--accent-cyan);
+}
+
+.mobile-menu-btn {
+  display: none;
 }
 
 /* ==========================================================================
@@ -273,8 +290,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 12px 24px;
+  gap: 8px;
+  padding: 12px 22px;
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -284,6 +301,8 @@ body {
   border: 1px solid var(--border-glass);
   background: rgba(255, 255, 255, 0.07);
   color: var(--text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
@@ -461,9 +480,11 @@ section {
 
 .typewriter-wrap {
   display: inline-block;
-  min-width: 260px;
+  min-width: 0;
+  min-height: 1.12em;
   border-right: 3px solid var(--accent-cyan);
   padding-right: 6px;
+  vertical-align: bottom;
   animation: blinkCaret 0.85s step-end infinite;
 }
 
@@ -1451,8 +1472,155 @@ dialog::backdrop {
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS
+   MOBILE & TABLET NAVIGATION DRAWER (MODERN WEB GUIDANCE `navigation-drawer`)
    ========================================================================== */
+dialog.Drawer {
+  --drawer-width: min(21em, 82dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+}
+
+dialog.Drawer[open] {
+  display: block;
+}
+
+dialog.Drawer::backdrop {
+  background: #020617;
+  opacity: calc(var(--drawer-backdrop) * 0.72);
+}
+
+.Drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.Drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .Drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.Drawer-scroller::after {
+  content: '';
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.Drawer-sheet {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100svh;
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-right: 1px solid var(--border-glass-highlight);
+  color: var(--text-primary);
+  padding: 22px 20px;
+  overflow-y: auto;
+  scroll-snap-align: start;
+  scrollbar-width: none;
+  box-shadow: 20px 0 60px rgba(0, 0, 0, 0.75);
+}
+
+@supports (animation-timeline: scroll()) {
+  dialog.Drawer {
+    timeline-scope: --drawer-fade;
+    animation: fade-drawer-backdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+
+  .Drawer-scroller {
+    scroll-timeline: --drawer-fade x;
+  }
+
+  @property --drawer-backdrop {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes fade-drawer-backdrop {
+    0% { --drawer-backdrop: 1; }
+    100% { --drawer-backdrop: 0; }
+  }
+}
+
+.drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.drawer-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 0;
+}
+
+.drawer-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.96rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.drawer-link:hover {
+  background: rgba(6, 182, 212, 0.14);
+  border-color: var(--accent-cyan);
+}
+
+.drawer-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-glass);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (TABLET, SPLIT-SCREEN & MOBILE)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: grid;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-grid,
   .drift-grid,
@@ -1470,21 +1638,39 @@ dialog::backdrop {
 
 @media (max-width: 768px) {
   .site-header {
-    padding: 10px 16px;
+    top: 12px;
+    width: calc(100% - 20px);
+    padding: 9px 14px;
+    gap: 8px;
   }
 
-  .nav-links {
+  .hero-section {
+    padding-top: 108px;
+  }
+
+  .hero-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .drift-feature-list,
+  .creatives-bento-grid,
+  .simulator-output-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-meta small {
     display: none;
   }
 
-  .hero-stats-grid,
-  .drift-feature-list,
-  .creatives-bento-grid,
-  .simulator-output-grid {
-    grid-template-columns: 1fr;
+  .header-cta-btn {
+    padding: 8px 13px;
+    font-size: 0.78rem;
   }
 
-  .projects-grid {
-    grid-template-columns: 1fr;
+  .hero-cta-row .btn-glass {
+    width: 100%;
   }
 }

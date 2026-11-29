@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ------------------------------------------------------------------------
-     1. THEME TOGGLE (DARK OBSIDIAN COSMOS <-> LIGHT SPATIAL CRYSTAL)
+     1. THEME TOGGLE & RESPONSIVE NAVIGATION DRAWER (`navigation-drawer`)
      ------------------------------------------------------------------------ */
   const themeBtn = document.getElementById('theme-toggle');
   if (themeBtn) {
@@ -20,6 +20,83 @@ document.addEventListener('DOMContentLoaded', () => {
         isLight ? 'Switch to Dark Cosmos Mode' : 'Switch to Light Crystal Mode'
       );
     });
+  }
+
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const openDrawerBtn = document.getElementById('drawer-open');
+  const closeDrawerBtn = document.getElementById('drawer-close');
+
+  if (drawer && openDrawerBtn && closeDrawerBtn) {
+    const scroller = drawer.querySelector('.Drawer-scroller');
+    const sheet = drawer.querySelector('.Drawer-sheet');
+
+    async function openDrawer() {
+      drawer.showModal();
+      if (!CSS.supports('scroll-initial-target', 'nearest')) {
+        scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' });
+        await new Promise((r) =>
+          requestAnimationFrame(() => requestAnimationFrame(r))
+        );
+      }
+      scroller.scrollTo({ left: 0, behavior: 'auto' });
+    }
+
+    function closeDrawer() {
+      scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+    }
+
+    function onDrawerOpened() {
+      openDrawerBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function onDrawerClosed() {
+      if (drawer.open) drawer.close();
+      openDrawerBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    const visibleThreshold = 1 / Math.max(window.innerWidth, 320);
+    const drawerObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.at(-1);
+        if (!entry) return;
+        if (entry.intersectionRatio < visibleThreshold) onDrawerClosed();
+        if (entry.intersectionRatio === 1) onDrawerOpened();
+      },
+      { root: drawer, threshold: [visibleThreshold, 1] }
+    );
+    drawerObserver.observe(sheet);
+
+    if (!CSS.supports('animation-timeline: scroll()')) {
+      scroller.addEventListener(
+        'scroll',
+        () => {
+          const ratio = 1 - scroller.scrollLeft / Math.max(sheet.offsetWidth, 1);
+          drawer.style.setProperty('--drawer-backdrop', String(Math.max(0, Math.min(1, ratio))));
+        },
+        { passive: true }
+      );
+    }
+
+    openDrawerBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+
+    drawer.addEventListener('click', (event) => {
+      if (!sheet.contains(event.target)) closeDrawer();
+    });
+
+    drawer.addEventListener('cancel', (event) => {
+      if (event.cancelable) {
+        event.preventDefault();
+        closeDrawer();
+      }
+    });
+
+    for (const link of drawer.querySelectorAll('.drawer-link')) {
+      link.addEventListener('click', () => {
+        drawer.close();
+        openDrawerBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
