@@ -11,10 +11,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Main Spatial 3D Glassmorphism Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Main Spatial 3D Glassmorphism Stylesheet (Cache-Busted) -->
+  <link rel="stylesheet" href="assets/css/style.css?v=3.2">
 </head>
 <body>
+
+  <!-- Top Viewport Reading Progress Meter -->
+  <div class="top-scroll-meter" aria-hidden="true">
+    <div class="top-scroll-meter-bar" id="top-scroll-meter-bar"></div>
+  </div>
 
   <!-- Three.js Interactive 3D Spatial Cosmos Canvas -->
   <canvas id="webgl-canvas" aria-hidden="true"></canvas>
@@ -29,9 +34,7 @@
   <!-- Floating Spatial Glass Navigation Bar -->
   <header class="site-header">
     <a href="#top" class="brand-logo" aria-label="Hannan Mustafa Portfolio Home">
-      <div class="brand-cube brand-avatar-wrap">
-        <img src="assets/images/hannan-portrait.webp" alt="Hannan Mustafa" width="72" height="72" decoding="async" class="brand-avatar-img">
-      </div>
+      <div class="brand-cube" aria-hidden="true">HM</div>
       <div class="brand-meta">
         <span>Hannan Mustafa</span>
         <small>Web • Shopify • AI Studio</small>
@@ -105,19 +108,22 @@
 
         <!-- Left Column: Headline, Typewriter, CTAs & Spatial Metrics -->
         <div class="hero-copy">
-          <!-- Mobile Executive Portrait Quick Trust Banner (Visible on Mobile/Tablet) -->
+          <!-- Single Precision-Framed Portrait Badge on Mobile/Tablet (No Duplicate Name) -->
           <div class="hero-mobile-founder-card">
             <div class="hero-mobile-portrait-ring">
               <img src="assets/images/hannan-portrait.webp" alt="Hannan Mustafa — Full-Stack Web & AI Engineer" width="160" height="200" fetchpriority="high" decoding="async">
-              <span class="verified-online-dot" aria-hidden="true"></span>
+              <span class="verified-online-dot" title="Available for New Projects" aria-hidden="true"></span>
             </div>
             <div class="hero-mobile-founder-meta">
               <div class="pill-badge" style="margin-bottom: 6px;">
                 <span class="pulse-dot" aria-hidden="true"></span>
                 <span>Available • USA, UAE &amp; Remote</span>
               </div>
-              <strong>Hannan Mustafa</strong>
-              <span>WordPress &amp; Shopify Dev • AI Software &amp; Video Engineer</span>
+              <span class="hero-role-kicker">Full-Stack Web, Shopify &amp; AI Creative Engineer</span>
+              <div class="founder-trust-chips" style="margin-top: 6px;">
+                <span>✓ Direct Founder</span>
+                <span>✓ 15+ Live Global Sites</span>
+              </div>
             </div>
           </div>
 
@@ -1022,13 +1028,20 @@
                 Built from the ground up using structured milestones, feature branches, and automated regression testing — combining a custom media playback engine with low-latency per-application audio capture.
               </p>
 
-              <!-- Mobile Read More Toggle Button (Compliant with modern-web-guidance `search-hidden-content`) -->
-              <button type="button" id="drift-readmore-btn" class="btn-glass btn-sm drift-readmore-btn" aria-expanded="false" aria-controls="drift-more-specs">
-                <span id="drift-readmore-text">Read More Architecture &amp; 4 Core Features</span>
-                <span id="drift-readmore-arrow" aria-hidden="true">↓</span>
+              <!-- Interactive Read More Toggle Button (Compliant with modern-web-guidance `search-hidden-content`) -->
+              <button type="button"
+                id="drift-readmore-btn"
+                class="btn-glass btn-sm site-readmore-btn"
+                data-readmore-target="drift-more-specs"
+                data-label-more="⚡ Read More: Architecture & 4 Core Features"
+                data-label-less="⚡ Show Less Architecture & Features"
+                aria-expanded="false"
+                aria-controls="drift-more-specs">
+                <span class="readmore-btn-text">⚡ Read More: Architecture &amp; 4 Core Features</span>
+                <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
               </button>
 
-              <div id="drift-more-specs" class="drift-more-specs">
+              <div id="drift-more-specs" class="collapsible-panel" hidden="until-found">
                 <ul class="drift-feature-list">
                   <li>
                     <span aria-hidden="true">🎵</span>
@@ -1134,14 +1147,26 @@
               Most AI videos suffer from changing faces between shots. By combining <strong>Google Flow character consistency locks</strong> with studio lighting direction, wardrobe control, and retention-hook scripting, I produce broadcast-ready vertical video series and e-commerce product commercials at scale.
             </p>
             <div class="platform-pills" aria-label="Managed Social Platforms">
-              <span class="platform-badge">📸 Instagram Reels Management</span>
-              <span class="platform-badge">▶️ YouTube Shorts &amp; Channel Growth</span>
-              <span class="platform-badge">🎵 TikTok Viral Short-Form</span>
-              <span class="platform-badge">📘 Facebook Reels &amp; Video Strategy</span>
+              <span class="platform-badge">📸 Instagram Reels</span>
+              <span class="platform-badge">▶️ YouTube Shorts</span>
+              <span class="platform-badge">🎵 TikTok Short-Form</span>
+              <span class="platform-badge">📘 Facebook Reels</span>
             </div>
+
+            <button type="button"
+              class="btn-glass btn-sm site-readmore-btn"
+              style="margin-top: 14px;"
+              data-readmore-target="ai-pipeline-more"
+              data-label-more="✨ Read More: 3-Step AI Production Pipeline"
+              data-label-less="✨ Hide 3-Step AI Production Pipeline"
+              aria-expanded="false"
+              aria-controls="ai-pipeline-more">
+              <span class="readmore-btn-text">✨ Read More: 3-Step AI Production Pipeline</span>
+              <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
+            </button>
           </div>
 
-          <div class="ai-pipeline-steps">
+          <div id="ai-pipeline-more" class="ai-pipeline-steps collapsible-panel" hidden="until-found">
             <div class="pipeline-step">
               <div class="step-num">01</div>
               <div>
@@ -1341,11 +1366,11 @@
         </div>
 
         <!-- AI E-COMMERCE PRODUCT & STOREFRONT CREATIVES GALLERY -->
-        <div style="margin-top: 20px;">
-          <h3 style="font-family: var(--font-display); font-size: 1.55rem; text-align: center; margin-bottom: 8px;">
+        <div style="margin-top: 16px;">
+          <h3 style="font-family: var(--font-display); font-size: 1.45rem; text-align: center; margin-bottom: 6px;">
             AI-Generated <span class="gradient-text">E-Commerce Brand &amp; Product Creatives</span>
           </h3>
-          <p style="text-align: center; color: var(--text-secondary); font-size: 0.95rem; max-width: 700px; margin: 0 auto 24px;">
+          <p style="text-align: center; color: var(--text-secondary); font-size: 0.92rem; max-width: 700px; margin: 0 auto 18px;">
             Photorealistic studio product banners and bilingual (English &amp; Arabic) ad creatives generated with AI for UAE &amp; KSA e-commerce brands.
           </p>
 
@@ -1382,8 +1407,22 @@
           </div>
         </div>
 
+        <!-- Read More Toggle for Interactive AI Workflow Simulator -->
+        <div style="text-align: center; margin-top: 18px;">
+          <button type="button"
+            class="btn-glass btn-sm site-readmore-btn"
+            data-readmore-target="ai-simulator-more"
+            data-label-more="⚡ Read More: Open Interactive AI Workflow Simulator"
+            data-label-less="⚡ Close Interactive AI Workflow Simulator"
+            aria-expanded="false"
+            aria-controls="ai-simulator-more">
+            <span class="readmore-btn-text">⚡ Read More: Open Interactive AI Workflow Simulator</span>
+            <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
+          </button>
+        </div>
+
         <!-- INTERACTIVE AI CONTENT & SOCIAL STRATEGY SIMULATOR WIDGET -->
-        <div class="glass-card-3d simulator-glass-box" data-tilt data-tilt-max="3">
+        <div id="ai-simulator-more" class="glass-card-3d simulator-glass-box collapsible-panel" data-tilt data-tilt-max="3" hidden="until-found">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
             <div>
               <span class="pill-badge">⚡ Interactive Workflow Preview</span>
@@ -1448,7 +1487,7 @@
 
           <!-- Left Column: Professional Experience -->
           <div class="glass-card-3d timeline-card" data-tilt data-tilt-max="4">
-            <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 24px; display: flex; align-items: center; gap: 10px;">
+            <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 18px; display: flex; align-items: center; gap: 10px;">
               <span aria-hidden="true">💼</span> Professional Experience
             </h3>
 
@@ -1457,11 +1496,7 @@
               <span class="timeline-date">10/2024 – Present</span>
               <h3>WordPress Developer</h3>
               <p class="timeline-org">Pixarsart Studios • USA &amp; International Clients</p>
-              <ul class="timeline-list">
-                <li>Designed and customized responsive WordPress websites for USA-based corporate clients (including Dimension Companies, Takara Balloons, ICC-NW, and JBF Stainless Steels) using Elementor, Divi, and custom themes.</li>
-                <li>Optimized website speed, Core Web Vitals, and technical SEO for faster loading times and higher search rankings.</li>
-                <li>Conducted ongoing maintenance, security updates, debugging, and performance troubleshooting.</li>
-              </ul>
+              <p class="timeline-summary">Customizing high-speed WordPress platforms, Core Web Vitals &amp; technical SEO for USA corporate clients.</p>
             </div>
 
             <div class="timeline-item">
@@ -1469,17 +1504,34 @@
               <span class="timeline-date">2024 – Present</span>
               <h3>Shopify Developer &amp; AI Creative / Social Media Specialist</h3>
               <p class="timeline-org">Global Freelance &amp; E-Commerce Brands (USA, UAE, KSA)</p>
+              <p class="timeline-summary">Architecting D2C Shopify stores, Google Flow consistent-character AI video reels &amp; Drift (.NET 8).</p>
+            </div>
+
+            <button type="button"
+              class="btn-glass btn-sm site-readmore-btn"
+              style="margin-top: 12px;"
+              data-readmore-target="exp-bullets-more"
+              data-label-more="📋 Read More: Full Experience Deliverables"
+              data-label-less="📋 Show Less Experience Deliverables"
+              aria-expanded="false"
+              aria-controls="exp-bullets-more">
+              <span class="readmore-btn-text">📋 Read More: Full Experience Deliverables</span>
+              <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
+            </button>
+
+            <div id="exp-bullets-more" class="collapsible-panel" hidden="until-found" style="margin-top: 14px;">
               <ul class="timeline-list">
-                <li>Architected high-converting Shopify stores (ColdSnow Co. Miami, MoonMart.ae UAE, Khaas Official) and custom business platforms (Elite Car Lift UAE, Burt Process, Nobel Scents Gallery).</li>
-                <li>Produced consistent-character AI video series using Google Flow and high-ROAS AI product ad creatives, managing multi-platform publishing across Instagram, YouTube, TikTok, and Facebook.</li>
-                <li>Developed <strong>Drift</strong> (.NET 8 / WPF desktop app) with 39+ real-time audio visualizers and 1,600+ automated CI/CD tests.</li>
+                <li><strong>Pixarsart Studios (USA):</strong> Designed and customized responsive WordPress websites for USA corporate clients (Dimension Companies, Takara Balloons, ICC-NW, JBF Stainless Steels) using Elementor, Divi &amp; custom themes.</li>
+                <li><strong>Speed &amp; Technical SEO:</strong> Optimized Core Web Vitals, technical SEO, security updates, debugging, and performance troubleshooting.</li>
+                <li><strong>Shopify &amp; Global Web:</strong> Architected ColdSnow Co. Miami, MoonMart.ae UAE, Khaas Official, Elite Car Lift UAE, Burt Process &amp; Nobel Scents Gallery.</li>
+                <li><strong>AI Video &amp; Software:</strong> Produced consistent-character Google Flow AI video series across 4 social platforms and engineered <strong>Drift</strong> (.NET 8 / WPF) with 1,600+ automated CI/CD tests.</li>
               </ul>
             </div>
           </div>
 
           <!-- Right Column: Education & Additional Portfolio Highlights -->
           <div class="glass-card-3d timeline-card" data-tilt data-tilt-max="4">
-            <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 24px; display: flex; align-items: center; gap: 10px;">
+            <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 18px; display: flex; align-items: center; gap: 10px;">
               <span aria-hidden="true">🎓</span> Education &amp; Credentials
             </h3>
 
@@ -1488,11 +1540,7 @@
               <span class="timeline-date">10/2020 – 08/2024</span>
               <h3>BS. Computer Science (3.5 CGPA)</h3>
               <p class="timeline-org">University of Lahore</p>
-              <ul class="timeline-list">
-                <li>Graduated with a strong <strong>3.5 CGPA</strong> in Computer Science.</li>
-                <li>Completed university capstone web engineering project with excellence.</li>
-                <li>Active member of university technology societies and co-curricular leadership events.</li>
-              </ul>
+              <p class="timeline-summary">Graduated with 3.5 CGPA in Computer Science and distinction in capstone web engineering.</p>
             </div>
 
             <div class="timeline-item">
@@ -1500,10 +1548,7 @@
               <span class="timeline-date">Agency &amp; International Track Record</span>
               <h3>Additional Delivered Client Platforms</h3>
               <p class="timeline-org">USA, UAE &amp; Global Web Deliveries</p>
-              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px;">
-                Alongside the 9 featured live platforms above, I have contributed to and delivered numerous international websites including:
-              </p>
-              <div class="project-tags" style="margin-bottom: 0;">
+              <div class="project-tags" style="margin-bottom: 0; margin-top: 8px;">
                 <span class="tag-chip">Takara Balloons (USA)</span>
                 <span class="tag-chip">ICC-NW (USA)</span>
                 <span class="tag-chip">JBF Stainless Steels</span>
@@ -1511,6 +1556,26 @@
                 <span class="tag-chip">IdealTech US</span>
                 <span class="tag-chip">PakiBazar Marketplace</span>
               </div>
+            </div>
+
+            <button type="button"
+              class="btn-glass btn-sm site-readmore-btn"
+              style="margin-top: 12px;"
+              data-readmore-target="edu-bullets-more"
+              data-label-more="🎓 Read More: Academic Honours & Highlights"
+              data-label-less="🎓 Show Less Academic Highlights"
+              aria-expanded="false"
+              aria-controls="edu-bullets-more">
+              <span class="readmore-btn-text">🎓 Read More: Academic Honours &amp; Highlights</span>
+              <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
+            </button>
+
+            <div id="edu-bullets-more" class="collapsible-panel" hidden="until-found" style="margin-top: 14px;">
+              <ul class="timeline-list">
+                <li>Graduated with a strong <strong>3.5 CGPA</strong> in Bachelor of Science in Computer Science.</li>
+                <li>Completed university capstone full-stack web engineering project with excellence.</li>
+                <li>Active member of university technology societies and co-curricular software leadership events.</li>
+              </ul>
             </div>
           </div>
 
@@ -1775,7 +1840,7 @@
 
   <!-- Three.js CDN for 3D Spatial Cosmos Background -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <!-- Main Portfolio Interactive Engine -->
-  <script src="assets/js/main.js" defer></script>
+  <!-- Main Portfolio Interactive Engine (Cache-Busted) -->
+  <script src="assets/js/main.js?v=3.2" defer></script>
 </body>
 </html>

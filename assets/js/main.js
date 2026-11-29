@@ -356,7 +356,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Ensure only one AI Reel video plays audio at a time
+  // Ensure only one AI Reel video plays audio at a time, and auto-pause
+  // immediately when a playing video card is swiped/scrolled out of view
   const allVideos = Array.from(document.querySelectorAll('video'));
   for (const vid of allVideos) {
     vid.addEventListener('play', () => {
@@ -367,6 +368,36 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // Auto-pause any playing video when its card is scrolled/swiped up, down, left, or right out of view
+  if ('IntersectionObserver' in window && allVideos.length > 0) {
+    const videoVisibilityObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const video = entry.target;
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.55) {
+            if (!video.paused) {
+              video.pause();
+            }
+          }
+        }
+      },
+      { threshold: [0, 0.25, 0.55] }
+    );
+
+    for (const vid of allVideos) {
+      videoVisibilityObserver.observe(vid);
+    }
+  }
+
+  // Also pause all videos if user switches browser tab or minimizes app
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      for (const vid of allVideos) {
+        if (!vid.paused) vid.pause();
+      }
+    }
+  });
 
   /* ------------------------------------------------------------------------
      6. MODERN WEB GUIDANCE: NATIVE <dialog closedby="any"> + FALLBACK
@@ -821,63 +852,60 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', () => syncMobileDeck(), { passive: true });
 
   /* ------------------------------------------------------------------------
-     10. DRIFT MOBILE "READ MORE" DISCLOSURE (`search-hidden-content`)
+     10. UNIVERSAL "READ MORE / SHOW LESS" DISCLOSURES (`search-hidden-content`)
          & FULL-SCREEN APP UI IMAGE LIGHTBOX (`dialog` & `light-dismiss-a-dialog`)
      ------------------------------------------------------------------------ */
-  const driftReadmoreBtn = document.getElementById('drift-readmore-btn');
-  const driftReadmoreText = document.getElementById('drift-readmore-text');
-  const driftReadmoreArrow = document.getElementById('drift-readmore-arrow');
-  const driftMoreSpecs = document.getElementById('drift-more-specs');
-  let driftExpandedMobile = false;
+  const readmoreButtons = document.querySelectorAll('[data-readmore-target]');
 
-  function setDriftSpecsState(expanded) {
-    driftExpandedMobile = expanded;
-    if (!driftMoreSpecs || !driftReadmoreBtn) return;
+  function setReadmorePanelState(btn, panel, expanded) {
+    const labelSpan = btn.querySelector('.readmore-btn-text');
+    const arrowSpan = btn.querySelector('.readmore-btn-arrow');
+    const moreLabel = btn.dataset.labelMore || 'Read More';
+    const lessLabel = btn.dataset.labelLess || 'Show Less';
 
-    if (window.innerWidth > 768 || expanded) {
-      driftMoreSpecs.removeAttribute('hidden');
-      driftReadmoreBtn.setAttribute('aria-expanded', 'true');
-      if (driftReadmoreText) {
-        driftReadmoreText.textContent = 'Show Less Architecture & Features';
-      }
-      if (driftReadmoreArrow) driftReadmoreArrow.textContent = '↑';
+    if (expanded) {
+      panel.removeAttribute('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+      if (labelSpan) labelSpan.textContent = lessLabel;
+      if (arrowSpan) arrowSpan.textContent = '↑';
     } else {
-      driftMoreSpecs.setAttribute('hidden', 'until-found');
-      driftReadmoreBtn.setAttribute('aria-expanded', 'false');
-      if (driftReadmoreText) {
-        driftReadmoreText.textContent = 'Read More Architecture & 4 Core Features';
-      }
-      if (driftReadmoreArrow) driftReadmoreArrow.textContent = '↓';
+      panel.setAttribute('hidden', 'until-found');
+      btn.setAttribute('aria-expanded', 'false');
+      if (labelSpan) labelSpan.textContent = moreLabel;
+      if (arrowSpan) arrowSpan.textContent = '↓';
     }
   }
 
-  if (driftReadmoreBtn && driftMoreSpecs) {
-    setDriftSpecsState(false);
+  for (const btn of readmoreButtons) {
+    const targetId = btn.dataset.readmoreTarget;
+    const panel = targetId ? document.getElementById(targetId) : null;
+    if (!panel) continue;
 
-    driftReadmoreBtn.addEventListener('click', () => {
-      setDriftSpecsState(!driftExpandedMobile);
+    // Start collapsed with hidden="until-found" across viewports for a sleek, scannable layout
+    setReadmorePanelState(btn, panel, false);
+
+    btn.addEventListener('click', () => {
+      const isCurrentlyExpanded = btn.getAttribute('aria-expanded') === 'true';
+      setReadmorePanelState(btn, panel, !isCurrentlyExpanded);
     });
 
     // MANDATORY (modern-web-guidance `search-hidden-content`):
     // Synchronize aria-expanded state when browser Find-in-Page reveals hidden="until-found"
-    driftMoreSpecs.addEventListener('beforematch', () => {
-      setDriftSpecsState(true);
+    panel.addEventListener('beforematch', () => {
+      setReadmorePanelState(btn, panel, true);
     });
-
-    window.addEventListener(
-      'resize',
-      () => {
-        setDriftSpecsState(driftExpandedMobile);
-      },
-      { passive: true }
-    );
   }
 
   // Fallback for browsers that do not support `onbeforematch` / `hidden="until-found"`
   if (!('onbeforematch' in HTMLElement.prototype)) {
-    document.querySelectorAll('#drift-more-specs[hidden="until-found"]').forEach((el) => {
-      el.removeAttribute('hidden');
-      if (driftReadmoreBtn) driftReadmoreBtn.setAttribute('aria-expanded', 'true');
+    document.querySelectorAll('.collapsible-panel[hidden="until-found"]').forEach((panel) => {
+      panel.removeAttribute('hidden');
+      const controllingBtn = document.querySelector(
+        `[data-readmore-target="${panel.id}"]`
+      );
+      if (controllingBtn) {
+        controllingBtn.setAttribute('aria-expanded', 'true');
+      }
     });
   }
 
@@ -932,23 +960,51 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     11. MOBILE AI VIDEO REELS CAROUSEL CONTROLS & FLOATING BACK-TO-TOP
+     11. MOBILE AI VIDEO REELS CAROUSEL CONTROLS, SCROLL-SPY & BACK-TO-TOP
      ------------------------------------------------------------------------ */
   const reelsGrid = document.getElementById('reels-showcase-grid');
   const reelsPrevBtn = document.getElementById('reels-prev-btn');
   const reelsNextBtn = document.getElementById('reels-next-btn');
 
+  function pauseNonCenteredReelVideos() {
+    if (!reelsGrid) return;
+    const gridRect = reelsGrid.getBoundingClientRect();
+    for (const vid of reelsGrid.querySelectorAll('video')) {
+      if (vid.paused) continue;
+      const vidRect = vid.getBoundingClientRect();
+      const visibleWidth =
+        Math.min(vidRect.right, gridRect.right) -
+        Math.max(vidRect.left, gridRect.left);
+      if (visibleWidth < vidRect.width * 0.6) {
+        vid.pause();
+      }
+    }
+  }
+
+  if (reelsGrid) {
+    reelsGrid.addEventListener('scroll', pauseNonCenteredReelVideos, {
+      passive: true
+    });
+  }
+
   if (reelsGrid && reelsPrevBtn && reelsNextBtn) {
     reelsPrevBtn.addEventListener('click', () => {
+      for (const vid of reelsGrid.querySelectorAll('video')) {
+        if (!vid.paused) vid.pause();
+      }
       reelsGrid.scrollBy({ left: -240, behavior: 'smooth' });
     });
     reelsNextBtn.addEventListener('click', () => {
+      for (const vid of reelsGrid.querySelectorAll('video')) {
+        if (!vid.paused) vid.pause();
+      }
       reelsGrid.scrollBy({ left: 240, behavior: 'smooth' });
     });
   }
 
   const backToTopBtn = document.getElementById('back-to-top');
   const backToTopProgress = document.getElementById('back-to-top-progress');
+  const topScrollMeterBar = document.getElementById('top-scroll-meter-bar');
   const RING_CIRCUMFERENCE = 138.2;
 
   if (backToTopBtn) {
@@ -967,6 +1023,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (backToTopProgress) {
         const offset = RING_CIRCUMFERENCE * (1 - progress);
         backToTopProgress.style.strokeDashoffset = offset.toFixed(1);
+      }
+      if (topScrollMeterBar) {
+        topScrollMeterBar.style.width = `${(progress * 100).toFixed(1)}%`;
       }
     }
 
@@ -989,6 +1048,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     updateBackToTop();
+  }
+
+  // Active Navigation Section Scroll-Spy
+  const trackedSections = document.querySelectorAll('section[id]');
+  const navLinksAll = document.querySelectorAll('.nav-links a, .drawer-link');
+  if ('IntersectionObserver' in window && trackedSections.length > 0) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const activeHash = `#${entry.target.id}`;
+            for (const link of navLinksAll) {
+              link.classList.toggle(
+                'is-active',
+                link.getAttribute('href') === activeHash
+              );
+            }
+          }
+        }
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+    );
+    for (const sec of trackedSections) {
+      spyObserver.observe(sec);
+    }
   }
 
   // Fallback for `scroll-entry-exit-effects` in browsers without `animation-timeline: view()`
