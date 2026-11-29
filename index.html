@@ -1487,11 +1487,11 @@
                 </div>
               </a>
 
-              <a href="mailto:haniiawan786@gmail.com" class="contact-method-item">
+              <a href="#portfolio-contact-form" onclick="document.getElementById('client-name')?.focus()" class="contact-method-item">
                 <div class="pillar-icon" aria-hidden="true">✉️</div>
                 <div>
                   <strong style="display: block; font-size: 0.96rem;">Email Address</strong>
-                  <span style="font-size: 0.84rem; color: var(--text-secondary);">haniiawan786@gmail.com</span>
+                  <span style="font-size: 0.84rem; color: var(--text-secondary);">haniiawan786@gmail.com (Use Direct Form →)</span>
                 </div>
               </a>
 
@@ -1548,13 +1548,14 @@
               </div>
 
               <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px;">
-                <button type="submit" class="btn-glass btn-primary-aurora" style="flex: 1;">
-                  <span>💬 Send Brief via WhatsApp</span>
+                <button type="button" id="send-email-btn" class="btn-glass btn-primary-aurora" style="flex: 1;">
+                  <span>✉️ Send Direct Email</span>
                 </button>
-                <button type="button" id="send-email-btn" class="btn-glass" style="flex: 1;">
-                  <span>✉️ Send via Email</span>
+                <button type="submit" class="btn-glass" style="flex: 1;">
+                  <span>💬 Send via WhatsApp</span>
                 </button>
               </div>
+              <div id="form-status-msg" class="form-status-banner" role="status" aria-live="polite" hidden></div>
             </form>
           </div>
 

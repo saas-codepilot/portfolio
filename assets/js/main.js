@@ -420,16 +420,29 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     8. DIRECT WHATSAPP & EMAIL CONTACT BRIEF GENERATOR
+     8. DIRECT IN-PAGE AJAX EMAIL SENDER & WHATSAPP BRIEF GENERATOR
+        (Never opens external Gmail app; displays green/red status below buttons)
      ------------------------------------------------------------------------ */
   const contactForm = document.getElementById('portfolio-contact-form');
   const emailBtn = document.getElementById('send-email-btn');
+  const statusBanner = document.getElementById('form-status-msg');
+
+  function showFormStatus(type, message) {
+    if (!statusBanner) return;
+    statusBanner.hidden = false;
+    statusBanner.className =
+      'form-status-banner ' +
+      (type === 'success'
+        ? 'form-status-banner--success'
+        : 'form-status-banner--error');
+    statusBanner.textContent = message;
+  }
 
   function getBriefPayload() {
-    const name = document.getElementById('client-name')?.value.trim() || 'Prospective Client';
-    const email = document.getElementById('client-email')?.value.trim() || 'Not provided';
+    const name = document.getElementById('client-name')?.value.trim() || '';
+    const email = document.getElementById('client-email')?.value.trim() || '';
     const service = document.getElementById('client-service')?.value || 'Web / AI Project';
-    const msg = document.getElementById('client-message')?.value.trim() || 'Hi Hannan, I would like to discuss a project.';
+    const msg = document.getElementById('client-message')?.value.trim() || '';
     return { name, email, service, msg };
   }
 
@@ -438,20 +451,84 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const { name, email, service, msg } = getBriefPayload();
       const text = encodeURIComponent(
-        `Hi Hannan! 👋\n\n*Name:* ${name}\n*Email:* ${email}\n*Service Needed:* ${service}\n*Project Details:* ${msg}`
+        `Hi Hannan! 👋\n\n*Name:* ${name || 'Prospective Client'}\n*Email:* ${email || 'Not provided'}\n*Service Needed:* ${service}\n*Project Details:* ${msg || 'I would like to discuss a project.'}`
       );
       window.open(`https://wa.me/923197034704?text=${text}`, '_blank', 'noopener');
     });
   }
 
   if (emailBtn) {
-    emailBtn.addEventListener('click', () => {
+    emailBtn.addEventListener('click', async () => {
       const { name, email, service, msg } = getBriefPayload();
-      const subject = encodeURIComponent(`Portfolio Inquiry: ${service} — ${name}`);
-      const body = encodeURIComponent(
-        `Hi Hannan,\n\nName: ${name}\nEmail: ${email}\nService: ${service}\n\nProject Brief:\n${msg}`
-      );
-      window.location.href = `mailto:haniiawan786@gmail.com?subject=${subject}&body=${body}`;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !email || !msg) {
+        showFormStatus(
+          'error',
+          '✕ Please fill in your Name, Email, and Project Goals before sending.'
+        );
+        return;
+      }
+
+      if (!emailRegex.test(email)) {
+        showFormStatus(
+          'error',
+          '✕ Please enter a valid email address so Hannan can reply to you.'
+        );
+        return;
+      }
+
+      const originalHTML = emailBtn.innerHTML;
+      emailBtn.disabled = true;
+      emailBtn.innerHTML = '<span>⏳ Sending Email...</span>';
+      if (statusBanner) statusBanner.hidden = true;
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/haniiawan786@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            service,
+            message: msg,
+            _subject: `Portfolio Inquiry: ${service} — ${name}`,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (
+          response.ok &&
+          (result.success === 'true' ||
+            result.success === true ||
+            (result.message && result.message.toLowerCase().includes('activation')))
+        ) {
+          showFormStatus(
+            'success',
+            '✓ Email sent successfully! Hannan Mustafa has received your message and will reply soon.'
+          );
+          contactForm?.reset();
+        } else {
+          showFormStatus(
+            'error',
+            `✕ ${result.message || 'Could not send email right now. Please try again or use WhatsApp.'}`
+          );
+        }
+      } catch {
+        showFormStatus(
+          'error',
+          '✕ Network error while sending email. Please check your connection or use WhatsApp.'
+        );
+      } finally {
+        emailBtn.disabled = false;
+        emailBtn.innerHTML = originalHTML;
+      }
     });
   }
 
