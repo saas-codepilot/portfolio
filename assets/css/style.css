@@ -155,8 +155,8 @@ body {
 #webgl-canvas {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   z-index: -2;
   pointer-events: none;
 }
@@ -164,39 +164,43 @@ body {
 .aurora-backdrop {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
 }
 
 .aurora-orb {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
+  max-width: 100%;
 }
 
 .aurora-orb--cyan {
-  width: 760px;
-  height: 760px;
+  width: min(760px, 90vw);
+  height: min(760px, 90vw);
   background: radial-gradient(circle, rgba(6, 182, 212, 0.22) 0%, rgba(6, 182, 212, 0.06) 42%, transparent 70%);
-  top: -220px;
-  left: -180px;
+  top: -120px;
+  left: 0;
 }
 
 .aurora-orb--violet {
-  width: 820px;
-  height: 820px;
+  width: min(820px, 90vw);
+  height: min(820px, 90vw);
   background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, rgba(139, 92, 246, 0.06) 42%, transparent 70%);
   top: 22%;
-  right: -260px;
+  right: 0;
 }
 
 .aurora-orb--emerald {
-  width: 720px;
-  height: 720px;
+  width: min(720px, 90vw);
+  height: min(720px, 90vw);
   background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.04) 42%, transparent 70%);
-  bottom: -240px;
-  left: 12%;
+  bottom: -140px;
+  left: 5%;
 }
 
 /* ==========================================================================
@@ -1025,11 +1029,34 @@ section {
 /* ==========================================================================
    FLAGSHIP AI DESKTOP APP SPOTLIGHT: DRIFT (.NET 8 / WPF)
    ========================================================================== */
+.tag-chip--violet {
+  border-color: var(--accent-violet);
+  color: #c084fc;
+}
+
+body.light-mode .tag-chip {
+  background: rgba(15, 23, 42, 0.055);
+  border-color: rgba(15, 23, 42, 0.15);
+  color: var(--text-secondary);
+}
+
+body.light-mode .tag-chip--violet {
+  background: rgba(139, 92, 246, 0.12);
+  border-color: rgba(109, 40, 217, 0.45);
+  color: #6d28d9;
+}
+
 .drift-spotlight {
   padding: 32px;
   margin-bottom: 0;
   border: 1px solid rgba(139, 92, 246, 0.4);
   background: linear-gradient(135deg, rgba(16, 24, 48, 0.88) 0%, rgba(28, 19, 56, 0.84) 100%);
+}
+
+body.light-mode .drift-spotlight {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(243, 238, 255, 0.93) 100%);
+  border-color: rgba(139, 92, 246, 0.36);
+  box-shadow: var(--shadow-spatial);
 }
 
 .drift-headline {
@@ -1039,9 +1066,14 @@ section {
   margin-bottom: 10px;
 }
 
-/* Universal Interactive Read More / Show Less Button & Collapsible Panel */
+.spokesperson-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Universal Interactive Read More / Read Less Button (Mobile & Tablet <= 1024px) */
 .site-readmore-btn {
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -1053,6 +1085,8 @@ section {
   color: #38bdf8;
   font-weight: 700;
   font-size: 0.82rem;
+  white-space: normal;
+  max-width: 100%;
   box-shadow: 0 6px 18px rgba(6, 182, 212, 0.18);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
@@ -1156,6 +1190,12 @@ body.light-mode .site-readmore-btn[aria-expanded="true"] {
   border: 1px solid var(--border-glass);
 }
 
+body.light-mode .drift-feature-list li {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(139, 92, 246, 0.26);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
 .drift-feature-list li strong {
   color: var(--text-primary);
   display: block;
@@ -1204,6 +1244,7 @@ body.light-mode .site-readmore-btn[aria-expanded="true"] {
   top: 12px;
   left: 50%;
   transform: translateX(-50%);
+  max-width: calc(100% - 20px);
   padding: 6px 16px;
   border-radius: var(--radius-pill);
   background: rgba(2, 6, 23, 0.92);
@@ -1215,6 +1256,14 @@ body.light-mode .site-readmore-btn[aria-expanded="true"] {
   font-family: var(--font-mono);
   color: #fff;
   z-index: 4;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.drift-dynamic-island > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -1456,6 +1505,12 @@ body.light-mode .site-readmore-btn[aria-expanded="true"] {
   border: 1px solid var(--border-glass);
 }
 
+body.light-mode .sim-output-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 255, 0.92) 100%);
+  border-color: rgba(2, 132, 199, 0.28);
+  box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.08);
+}
+
 .sim-output-card h4 {
   font-size: 0.82rem;
   text-transform: uppercase;
@@ -1464,9 +1519,30 @@ body.light-mode .site-readmore-btn[aria-expanded="true"] {
   margin-bottom: 8px;
 }
 
+body.light-mode .sim-output-card h4 {
+  color: #0284c7;
+}
+
 .sim-output-card p {
   font-size: 0.9rem;
   color: var(--text-secondary);
+}
+
+body.light-mode .sim-preset-btn,
+body.light-mode .platform-badge,
+body.light-mode .pillar-item,
+body.light-mode .contact-method-item,
+body.light-mode .btn-glass:not(.btn-primary-aurora):not(.site-readmore-btn) {
+  background: rgba(15, 23, 42, 0.045);
+  border-color: rgba(15, 23, 42, 0.14);
+  color: var(--text-primary);
+}
+
+body.light-mode .sim-preset-btn.active,
+body.light-mode .sim-preset-btn:hover {
+  background: rgba(6, 182, 212, 0.15);
+  border-color: #0284c7;
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -2038,8 +2114,30 @@ body.light-mode .ring-track {
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS (TABLET, SPLIT-SCREEN & MOBILE)
+   RESPONSIVE BREAKPOINTS (DESKTOP, TABLET, SPLIT-SCREEN & MOBILE)
    ========================================================================== */
+@media (min-width: 1025px) {
+  .site-readmore-btn,
+  .spokesperson-readmore-btn {
+    display: none !important;
+  }
+
+  .collapsible-panel[hidden] {
+    content-visibility: visible !important;
+    max-height: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    overflow: visible !important;
+    margin-top: initial !important;
+    margin-bottom: initial !important;
+  }
+
+  .ai-studio-banner:has(#ai-pipeline-more[hidden]) {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 32px;
+  }
+}
+
 @media (max-width: 1120px) {
   .nav-links {
     display: none;
@@ -2057,7 +2155,7 @@ body.light-mode .ring-track {
   .resume-bento-grid,
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 20px;
   }
 
   .creatives-bento-grid,
@@ -2075,20 +2173,20 @@ body.light-mode .ring-track {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 11px 15px;
+    padding: 12px 15px;
     border-radius: 20px;
     background: var(--surface-glass);
     border: 1px solid rgba(56, 189, 248, 0.38);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+    box-shadow: var(--shadow-spatial);
     margin-bottom: 14px;
-    width: fit-content;
+    width: 100%;
     max-width: 100%;
   }
 
   .hero-mobile-portrait-ring {
     position: relative;
     width: 66px;
-    height: 80px;
+    height: 82px;
     border-radius: 16px;
     padding: 2.5px;
     background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #c084fc 100%);
@@ -2124,14 +2222,93 @@ body.light-mode .ring-track {
     display: flex;
     flex-direction: column;
     min-width: 0;
+    flex: 1;
   }
 
   .hero-role-kicker {
     font-family: var(--font-display);
-    font-size: 0.92rem;
-    font-weight: 700;
+    font-size: clamp(1.02rem, 2.9vw, 1.22rem);
+    font-weight: 800;
     color: var(--text-primary);
+    line-height: 1.34;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  /* Show Read More / Read Less controls on Mobile & Tablet (<= 1024px) */
+  .site-readmore-btn {
+    display: inline-flex;
+    margin-top: 10px;
+    margin-bottom: 12px;
+  }
+
+  /* AI Spokesperson Description: Clamp to 2 lines when collapsed on Mobile & Tablet */
+  .spokesperson-desc:not(.is-expanded) {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .spokesperson-desc.is-expanded {
+    display: block;
+    overflow: visible;
+  }
+
+  /* Six Skills Cards: Compact presentation on Mobile & Tablet (hide descriptive body text) */
+  .skills-matrix-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .skill-glass-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    min-height: 62px;
+  }
+
+  .skill-glass-box .pillar-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  .skill-glass-box h3 {
+    font-size: clamp(0.82rem, 2.3vw, 0.96rem);
+    margin: 0;
     line-height: 1.25;
+    overflow-wrap: break-word;
+  }
+
+  .skill-glass-box p {
+    display: none !important;
+  }
+
+  /* Direct Connect Channels: Hide descriptive body text & keep 4 clickable channels comfortable */
+  .contact-intro-desc,
+  .contact-method-detail {
+    display: none !important;
+  }
+
+  .contact-founder-header {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+
+  .contact-method-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .contact-method-item {
+    min-height: 54px;
+    padding: 12px 14px;
+    gap: 12px;
   }
 }
 
@@ -2150,6 +2327,7 @@ body.light-mode .ring-track {
   /* Tighten section & header spacing across entire site on mobile (eliminates dead gaps) */
   section {
     padding: 24px 0;
+    overflow-x: clip;
   }
 
   .section-header {
@@ -2157,9 +2335,10 @@ body.light-mode .ring-track {
   }
 
   .section-title {
-    font-size: clamp(1.48rem, 6vw, 2.02rem);
+    font-size: clamp(1.42rem, 5.8vw, 1.98rem);
     margin-top: 8px;
     margin-bottom: 8px;
+    overflow-wrap: break-word;
   }
 
   .section-subtitle {
@@ -2181,23 +2360,34 @@ body.light-mode .ring-track {
     width: 100%;
   }
 
+  /* Allow buttons and badges to wrap text cleanly on narrow mobile viewports (320px-414px) */
+  .btn-glass:not(.header-cta-btn),
+  .sim-preset-btn,
+  .pill-badge,
+  .platform-badge {
+    white-space: normal;
+    max-width: 100%;
+    text-align: center;
+  }
+
   .hero-title {
     margin: 10px 0 12px;
+    overflow-wrap: break-word;
   }
 
   .hero-lead {
-    font-size: 0.94rem;
-    margin-bottom: 18px;
-    line-height: 1.55;
+    font-size: 0.93rem;
+    margin-bottom: 16px;
+    line-height: 1.54;
   }
 
   .hero-cta-row {
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
   .hero-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
@@ -2206,10 +2396,9 @@ body.light-mode .ring-track {
   }
 
   .stat-number {
-    font-size: 1.35rem;
+    font-size: 1.32rem;
   }
 
-  /* Hide duplicate tall right-column hero profile card on mobile since portrait + stats are in Hero top */
   .hero-spatial-stage {
     display: none;
   }
@@ -2217,6 +2406,10 @@ body.light-mode .ring-track {
   /* ========================================================================
      MOBILE 4-WAY SWIPE STACKED CARD DRAWER DECK (#projects)
      ======================================================================== */
+  .tabpanels-stage {
+    overflow: hidden;
+  }
+
   .tablist-scroller {
     margin: 0 auto 14px;
     padding: 6px 8px;
@@ -2245,18 +2438,23 @@ body.light-mode .ring-track {
   }
 
   .deck-nav-btn {
-    padding: 6px 13px;
+    padding: 6px 12px;
     border-radius: var(--radius-pill);
     border: 1px solid rgba(6, 182, 212, 0.4);
     background: rgba(6, 182, 212, 0.12);
     color: var(--accent-cyan);
     font-family: var(--font-sans);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
     transition: transform 0.15s ease, background 0.2s ease;
+  }
+
+  body.light-mode .deck-nav-btn {
+    color: #0284c7;
+    border-color: rgba(2, 132, 199, 0.4);
   }
 
   .deck-nav-btn:active {
@@ -2284,10 +2482,17 @@ body.light-mode .ring-track {
     color: var(--accent-cyan);
   }
 
+  body.light-mode .deck-counter-badge {
+    color: #0284c7;
+  }
+
   .deck-swipe-hint {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     color: var(--text-muted);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
   }
 
   /* 3D Stacked Drawer Container for Project Cards */
@@ -2314,8 +2519,8 @@ body.light-mode .ring-track {
     transform-origin: 50% 100%;
     will-change: transform, opacity;
     transition:
-      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.34s ease,
+      transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease,
       box-shadow 0.3s ease;
     touch-action: none;
     cursor: grab;
@@ -2330,7 +2535,6 @@ body.light-mode .ring-track {
     cursor: grabbing;
   }
 
-  /* Allow immediate tap on buttons and links inside the stacked card */
   .project-glass-card a,
   .project-glass-card button {
     touch-action: manipulation;
@@ -2347,6 +2551,10 @@ body.light-mode .ring-track {
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.8), 0 0 24px rgba(6, 182, 212, 0.22);
   }
 
+  body.light-mode .project-glass-card[data-stack-pos="0"] {
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14), 0 0 20px rgba(6, 182, 212, 0.15);
+  }
+
   .project-glass-card[data-stack-pos="1"] {
     z-index: 20;
     transform: translate3d(0, 15px, -24px) scale(0.945);
@@ -2354,6 +2562,10 @@ body.light-mode .ring-track {
     pointer-events: none;
     border-color: rgba(139, 92, 246, 0.45);
     background: linear-gradient(160deg, rgba(22, 34, 68, 0.96) 0%, rgba(15, 23, 46, 0.98) 100%);
+  }
+
+  body.light-mode .project-glass-card[data-stack-pos="1"] {
+    background: linear-gradient(160deg, rgba(241, 245, 255, 0.96) 0%, rgba(232, 238, 252, 0.98) 100%);
   }
 
   .project-glass-card[data-stack-pos="2"] {
@@ -2365,7 +2577,10 @@ body.light-mode .ring-track {
     background: linear-gradient(160deg, rgba(18, 28, 56, 0.94) 0%, rgba(12, 18, 38, 0.96) 100%);
   }
 
-  /* Hide inner content of peeking background cards so zero text bleeds through */
+  body.light-mode .project-glass-card[data-stack-pos="2"] {
+    background: linear-gradient(160deg, rgba(230, 238, 255, 0.94) 0%, rgba(220, 230, 250, 0.96) 100%);
+  }
+
   .project-glass-card[data-stack-pos="1"] > *,
   .project-glass-card[data-stack-pos="2"] > * {
     opacity: 0.15;
@@ -2381,33 +2596,32 @@ body.light-mode .ring-track {
   /* Directional fly-out states when swiped Up, Down, Left, or Right */
   .project-glass-card[data-swipe-exit="left"] {
     z-index: 40;
-    transform: translate3d(-125%, 10px, 0) rotate(-18deg) !important;
+    transform: translate3d(-110%, 10px, 0) rotate(-14deg) !important;
     opacity: 0 !important;
     pointer-events: none;
   }
 
   .project-glass-card[data-swipe-exit="right"] {
     z-index: 40;
-    transform: translate3d(125%, 10px, 0) rotate(18deg) !important;
+    transform: translate3d(110%, 10px, 0) rotate(14deg) !important;
     opacity: 0 !important;
     pointer-events: none;
   }
 
   .project-glass-card[data-swipe-exit="up"] {
     z-index: 40;
-    transform: translate3d(0, -120%, 0) scale(0.9) !important;
+    transform: translate3d(0, -110%, 0) scale(0.9) !important;
     opacity: 0 !important;
     pointer-events: none;
   }
 
   .project-glass-card[data-swipe-exit="down"] {
     z-index: 40;
-    transform: translate3d(0, 120%, 0) scale(0.9) !important;
+    transform: translate3d(0, 110%, 0) scale(0.9) !important;
     opacity: 0 !important;
     pointer-events: none;
   }
 
-  /* Compact internal card proportions so every stacked card fits inside 458px with buttons visible */
   .project-browser-frame {
     margin: 10px 10px 0;
     aspect-ratio: 16 / 8.8;
@@ -2463,7 +2677,6 @@ body.light-mode .ring-track {
     width: 100%;
   }
 
-  /* End-of-Deck Reset & Go Down State Card */
   .mobile-deck-complete:not([hidden]) {
     display: block;
     margin-bottom: 12px;
@@ -2482,33 +2695,33 @@ body.light-mode .ring-track {
   }
 
   .deck-complete-inner {
-    padding: 26px 20px;
+    padding: 24px 18px;
     text-align: center;
     border: 1px solid var(--border-glass-highlight);
   }
 
   .deck-complete-icon {
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    height: 52px;
     margin: 0 auto 12px;
     border-radius: 50%;
     background: var(--gradient-aurora);
     display: grid;
     place-items: center;
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     box-shadow: 0 10px 26px rgba(6, 182, 212, 0.4);
   }
 
   .deck-complete-inner h3 {
     font-family: var(--font-display);
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     margin-bottom: 8px;
   }
 
   .deck-complete-inner p {
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     color: var(--text-secondary);
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
 
   .deck-complete-actions {
@@ -2525,25 +2738,12 @@ body.light-mode .ring-track {
      MOBILE DRIFT SECTION: READ MORE TOGGLE & COMPACT LAYOUT
      ======================================================================== */
   .drift-spotlight {
-    padding: 18px 16px;
+    padding: 18px 15px;
     margin-bottom: 0;
   }
 
   .drift-grid {
     gap: 18px;
-  }
-
-  .drift-readmore-btn {
-    display: inline-flex;
-    width: 100%;
-    margin-bottom: 14px;
-    border-color: rgba(139, 92, 246, 0.5);
-    background: rgba(139, 92, 246, 0.14);
-    color: #e9d5ff;
-  }
-
-  body.light-mode .drift-readmore-btn {
-    color: #5b21b6;
   }
 
   .drift-feature-list {
@@ -2562,7 +2762,7 @@ body.light-mode .ring-track {
   }
 
   .drift-dynamic-island {
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     padding: 4px 10px;
     max-width: calc(100% - 16px);
     overflow: hidden;
@@ -2570,7 +2770,7 @@ body.light-mode .ring-track {
   }
 
   .drift-zoom-badge {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     padding: 5px 10px;
     bottom: 8px;
     right: 8px;
@@ -2580,9 +2780,9 @@ body.light-mode .ring-track {
      MOBILE AI VIDEO & CREATIVES: COMPACT HORIZONTAL SNAP CAROUSELS
      ======================================================================== */
   .ai-studio-banner {
-    padding: 18px 16px;
-    margin-bottom: 20px;
-    gap: 18px;
+    padding: 18px 15px;
+    margin-bottom: 18px;
+    gap: 16px;
   }
 
   .mobile-reels-hud {
@@ -2602,20 +2802,28 @@ body.light-mode .ring-track {
   }
 
   .reels-hud-label {
-    font-size: 0.75rem;
+    font-size: 0.73rem;
     font-weight: 700;
     color: var(--accent-cyan);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  body.light-mode .reels-hud-label {
+    color: #0284c7;
   }
 
   .reels-showcase-grid {
     display: flex;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     gap: 12px;
     padding: 2px 2px 12px;
     margin-bottom: 18px;
     scrollbar-width: none;
+    max-width: 100%;
   }
 
   .reels-showcase-grid::-webkit-scrollbar {
@@ -2623,8 +2831,8 @@ body.light-mode .ring-track {
   }
 
   .reel-phone-card {
-    flex: 0 0 228px;
-    max-width: 228px;
+    flex: 0 0 226px;
+    max-width: 226px;
     scroll-snap-align: center;
     padding: 10px;
   }
@@ -2669,11 +2877,13 @@ body.light-mode .ring-track {
   .creatives-bento-grid {
     display: flex;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     gap: 12px;
     padding-bottom: 10px;
     margin-top: 14px;
     scrollbar-width: none;
+    max-width: 100%;
   }
 
   .creatives-bento-grid::-webkit-scrollbar {
@@ -2681,15 +2891,27 @@ body.light-mode .ring-track {
   }
 
   .creative-banner-card {
-    flex: 0 0 268px;
-    max-width: 268px;
+    flex: 0 0 256px;
+    max-width: 256px;
     scroll-snap-align: center;
     padding: 10px;
   }
 
   .simulator-glass-box {
-    padding: 18px 16px;
+    padding: 18px 15px;
     margin-top: 20px;
+  }
+
+  .simulator-controls {
+    flex-direction: column;
+    gap: 8px;
+    margin: 14px 0 14px;
+  }
+
+  .sim-preset-btn {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 0.82rem;
   }
 
   .simulator-output-grid {
@@ -2704,27 +2926,7 @@ body.light-mode .ring-track {
   .timeline-card,
   .contact-info-card,
   .contact-form-card {
-    padding: 20px 16px;
-  }
-
-  .skills-matrix-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-top: 16px;
-  }
-
-  .skill-glass-box {
-    padding: 14px;
-  }
-
-  .skill-glass-box h3 {
-    font-size: 0.92rem;
-    margin: 8px 0 6px;
-  }
-
-  .skill-glass-box p {
-    font-size: 0.76rem !important;
-    line-height: 1.4;
+    padding: 18px 15px;
   }
 }
 
@@ -2734,14 +2936,14 @@ body.light-mode .ring-track {
   }
 
   .brand-logo {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     gap: 8px;
   }
 
   .brand-cube {
     width: 32px;
     height: 32px;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
   }
 
   .header-cta-btn {
@@ -2756,21 +2958,54 @@ body.light-mode .ring-track {
   }
 
   .pill-badge {
-    font-size: 0.7rem;
-    padding: 6px 12px;
+    font-size: 0.68rem;
+    padding: 5px 11px;
   }
 
   .hero-title {
-    font-size: clamp(1.85rem, 8vw, 2.4rem);
+    font-size: clamp(1.65rem, 7.6vw, 2.3rem);
   }
 
   .hero-cta-row .btn-glass {
     width: 100%;
+  }
+
+  .contact-method-list {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 390px) {
   .header-cta-btn {
     display: none;
+  }
+
+  .hero-mobile-founder-card {
+    padding: 10px 12px;
+    gap: 11px;
+  }
+
+  .hero-mobile-portrait-ring {
+    width: 58px;
+    height: 74px;
+  }
+
+  .hero-role-kicker {
+    font-size: 0.96rem;
+  }
+
+  .skill-glass-box {
+    padding: 10px 10px;
+    gap: 8px;
+  }
+
+  .skill-glass-box .pillar-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+
+  .skill-glass-box h3 {
+    font-size: 0.78rem;
   }
 }

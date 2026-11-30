@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Main Spatial 3D Glassmorphism Stylesheet (Cache-Busted) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.2">
+  <link rel="stylesheet" href="assets/css/style.css?v=4.1">
 </head>
 <body>
 
@@ -108,19 +108,15 @@
 
         <!-- Left Column: Headline, Typewriter, CTAs & Spatial Metrics -->
         <div class="hero-copy">
-          <!-- Single Precision-Framed Portrait Badge on Mobile/Tablet (No Duplicate Name) -->
+          <!-- Single Precision-Framed Portrait Badge on Mobile/Tablet (No Available/USA/UAE/Remote badge) -->
           <div class="hero-mobile-founder-card">
             <div class="hero-mobile-portrait-ring">
-              <img src="assets/images/hannan-portrait.webp" alt="Hannan Mustafa — Full-Stack Web & AI Engineer" width="160" height="200" fetchpriority="high" decoding="async">
-              <span class="verified-online-dot" title="Available for New Projects" aria-hidden="true"></span>
+              <img src="assets/images/hannan-portrait.webp" alt="Hannan Mustafa — WordPress & Shopify Developer, AI Creative Engineer, AI Software Developer" width="160" height="200" fetchpriority="high" decoding="async">
+              <span class="verified-online-dot" title="Verified Engineer" aria-hidden="true"></span>
             </div>
             <div class="hero-mobile-founder-meta">
-              <div class="pill-badge" style="margin-bottom: 6px;">
-                <span class="pulse-dot" aria-hidden="true"></span>
-                <span>Available • USA, UAE &amp; Remote</span>
-              </div>
-              <span class="hero-role-kicker">Full-Stack Web, Shopify &amp; AI Creative Engineer</span>
-              <div class="founder-trust-chips" style="margin-top: 6px;">
+              <span class="hero-role-kicker">WordPress &amp; Shopify Developer | AI Creative Engineer | AI Software Developer</span>
+              <div class="founder-trust-chips" style="margin-top: 8px;">
                 <span>✓ Direct Founder</span>
                 <span>✓ 15+ Live Global Sites</span>
               </div>
@@ -1013,7 +1009,7 @@
             <!-- Left Column: Technical Architecture & Achievements -->
             <div>
               <div class="project-tags" style="margin-bottom: 12px;">
-                <span class="tag-chip" style="border-color: var(--accent-violet); color: #c084fc;">C# 97%</span>
+                <span class="tag-chip tag-chip--violet">C# 97%</span>
                 <span class="tag-chip">.NET 8</span>
                 <span class="tag-chip">WPF &amp; XAML</span>
                 <span class="tag-chip">WebView2</span>
@@ -1028,16 +1024,16 @@
                 Built from the ground up using structured milestones, feature branches, and automated regression testing — combining a custom media playback engine with low-latency per-application audio capture.
               </p>
 
-              <!-- Interactive Read More Toggle Button (Compliant with modern-web-guidance `search-hidden-content`) -->
+              <!-- Interactive Read More Toggle Button (Mobile & Tablet) -->
               <button type="button"
                 id="drift-readmore-btn"
                 class="btn-glass btn-sm site-readmore-btn"
                 data-readmore-target="drift-more-specs"
-                data-label-more="⚡ Read More: Architecture & 4 Core Features"
-                data-label-less="⚡ Show Less Architecture & Features"
+                data-label-more="Read More"
+                data-label-less="Read Less"
                 aria-expanded="false"
                 aria-controls="drift-more-specs">
-                <span class="readmore-btn-text">⚡ Read More: Architecture &amp; 4 Core Features</span>
+                <span class="readmore-btn-text">Read More</span>
                 <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
               </button>
 
@@ -1143,9 +1139,17 @@
             <h3 style="font-family: var(--font-display); font-size: 1.7rem; margin-bottom: 12px;">
               One Consistent AI Spokesperson Across Every Episode &amp; Platform
             </h3>
-            <p style="color: var(--text-secondary); font-size: 0.95rem;">
+            <p id="spokesperson-desc" class="spokesperson-desc">
               Most AI videos suffer from changing faces between shots. By combining <strong>Google Flow character consistency locks</strong> with studio lighting direction, wardrobe control, and retention-hook scripting, I produce broadcast-ready vertical video series and e-commerce product commercials at scale.
             </p>
+            <button type="button"
+              id="spokesperson-readmore-btn"
+              class="btn-glass btn-sm site-readmore-btn spokesperson-readmore-btn"
+              aria-expanded="false"
+              aria-controls="spokesperson-desc">
+              <span class="readmore-btn-text">Read More</span>
+              <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
+            </button>
             <div class="platform-pills" aria-label="Managed Social Platforms">
               <span class="platform-badge">📸 Instagram Reels</span>
               <span class="platform-badge">▶️ YouTube Shorts</span>
@@ -1157,11 +1161,11 @@
               class="btn-glass btn-sm site-readmore-btn"
               style="margin-top: 14px;"
               data-readmore-target="ai-pipeline-more"
-              data-label-more="✨ Read More: 3-Step AI Production Pipeline"
-              data-label-less="✨ Hide 3-Step AI Production Pipeline"
+              data-label-more="Read More"
+              data-label-less="Read Less"
               aria-expanded="false"
               aria-controls="ai-pipeline-more">
-              <span class="readmore-btn-text">✨ Read More: 3-Step AI Production Pipeline</span>
+              <span class="readmore-btn-text">Read More</span>
               <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
             </button>
           </div>
@@ -1407,22 +1411,8 @@
           </div>
         </div>
 
-        <!-- Read More Toggle for Interactive AI Workflow Simulator -->
-        <div style="text-align: center; margin-top: 18px;">
-          <button type="button"
-            class="btn-glass btn-sm site-readmore-btn"
-            data-readmore-target="ai-simulator-more"
-            data-label-more="⚡ Read More: Open Interactive AI Workflow Simulator"
-            data-label-less="⚡ Close Interactive AI Workflow Simulator"
-            aria-expanded="false"
-            aria-controls="ai-simulator-more">
-            <span class="readmore-btn-text">⚡ Read More: Open Interactive AI Workflow Simulator</span>
-            <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
-          </button>
-        </div>
-
         <!-- INTERACTIVE AI CONTENT & SOCIAL STRATEGY SIMULATOR WIDGET -->
-        <div id="ai-simulator-more" class="glass-card-3d simulator-glass-box collapsible-panel" data-tilt data-tilt-max="3" hidden="until-found">
+        <div class="glass-card-3d simulator-glass-box" data-tilt data-tilt-max="3">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
             <div>
               <span class="pill-badge">⚡ Interactive Workflow Preview</span>
@@ -1430,7 +1420,7 @@
                 AI Content Generator &amp; Social Media Pipeline Explorer
               </h3>
             </div>
-            <span style="font-size: 0.84rem; color: var(--text-muted); font-family: var(--font-mono);">Select a production mode to inspect the workflow ↓</span>
+            <span class="simulator-hint-label" style="font-size: 0.84rem; color: var(--text-muted); font-family: var(--font-mono);">Select a production mode to inspect the workflow ↓</span>
           </div>
 
           <div class="simulator-controls" role="group" aria-label="AI Workflow Presets">
@@ -1445,7 +1435,20 @@
             </button>
           </div>
 
-          <div class="simulator-output-grid">
+          <!-- Read More / Read Less Toggle for the 3 Workflow Points on Mobile & Tablet -->
+          <button type="button"
+            id="workflow-readmore-btn"
+            class="btn-glass btn-sm site-readmore-btn"
+            data-readmore-target="ai-simulator-more"
+            data-label-more="Read More"
+            data-label-less="Read Less"
+            aria-expanded="false"
+            aria-controls="ai-simulator-more">
+            <span class="readmore-btn-text">Read More</span>
+            <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
+          </button>
+
+          <div id="ai-simulator-more" class="simulator-output-grid collapsible-panel" hidden="until-found">
             <div class="sim-output-card">
               <h4 id="sim-out-1-title">1. Google Flow Character Lock</h4>
               <p id="sim-out-1-body">
@@ -1511,11 +1514,11 @@
               class="btn-glass btn-sm site-readmore-btn"
               style="margin-top: 12px;"
               data-readmore-target="exp-bullets-more"
-              data-label-more="📋 Read More: Full Experience Deliverables"
-              data-label-less="📋 Show Less Experience Deliverables"
+              data-label-more="Read More"
+              data-label-less="Read Less"
               aria-expanded="false"
               aria-controls="exp-bullets-more">
-              <span class="readmore-btn-text">📋 Read More: Full Experience Deliverables</span>
+              <span class="readmore-btn-text">Read More</span>
               <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
             </button>
 
@@ -1562,11 +1565,11 @@
               class="btn-glass btn-sm site-readmore-btn"
               style="margin-top: 12px;"
               data-readmore-target="edu-bullets-more"
-              data-label-more="🎓 Read More: Academic Honours & Highlights"
-              data-label-less="🎓 Show Less Academic Highlights"
+              data-label-more="Read More"
+              data-label-less="Read Less"
               aria-expanded="false"
               aria-controls="edu-bullets-more">
-              <span class="readmore-btn-text">🎓 Read More: Academic Honours &amp; Highlights</span>
+              <span class="readmore-btn-text">Read More</span>
               <span class="readmore-btn-arrow" aria-hidden="true">↓</span>
             </button>
 
@@ -1659,7 +1662,7 @@
                 <h3 style="font-family: var(--font-display); font-size: 1.38rem; margin-bottom: 4px;">
                   Direct Connect Channels
                 </h3>
-                <p style="color: var(--text-secondary); font-size: 0.88rem;">
+                <p class="contact-intro-desc" style="color: var(--text-secondary); font-size: 0.88rem;">
                   Working across US, UAE, and global time zones. Click any card below to connect immediately.
                 </p>
               </div>
@@ -1670,7 +1673,7 @@
                 <div class="pillar-icon" aria-hidden="true">💬</div>
                 <div>
                   <strong style="display: block; font-size: 0.96rem;">WhatsApp Direct Chat</strong>
-                  <span style="font-size: 0.84rem; color: var(--accent-cyan);">+92 319 7034704 (Instant Reply)</span>
+                  <span class="contact-method-detail" style="font-size: 0.84rem; color: var(--accent-cyan);">+92 319 7034704 (Instant Reply)</span>
                 </div>
               </a>
 
@@ -1678,7 +1681,7 @@
                 <div class="pillar-icon" aria-hidden="true">✉️</div>
                 <div>
                   <strong style="display: block; font-size: 0.96rem;">Email Address</strong>
-                  <span style="font-size: 0.84rem; color: var(--text-secondary);">haniiawan786@gmail.com (Use Direct Form →)</span>
+                  <span class="contact-method-detail" style="font-size: 0.84rem; color: var(--text-secondary);">haniiawan786@gmail.com (Use Direct Form →)</span>
                 </div>
               </a>
 
@@ -1686,7 +1689,7 @@
                 <div class="pillar-icon" aria-hidden="true">🔗</div>
                 <div>
                   <strong style="display: block; font-size: 0.96rem;">LinkedIn Network</strong>
-                  <span style="font-size: 0.84rem; color: var(--text-secondary);">linkedin.com/in/hannanmustafa-10h78178</span>
+                  <span class="contact-method-detail" style="font-size: 0.84rem; color: var(--text-secondary);">linkedin.com/in/hannanmustafa-10h78178</span>
                 </div>
               </a>
 
@@ -1694,7 +1697,7 @@
                 <div class="pillar-icon" aria-hidden="true">💻</div>
                 <div>
                   <strong style="display: block; font-size: 0.96rem;">GitHub Profile</strong>
-                  <span style="font-size: 0.84rem; color: var(--text-secondary);">github.com/saas-codepilot</span>
+                  <span class="contact-method-detail" style="font-size: 0.84rem; color: var(--text-secondary);">github.com/saas-codepilot</span>
                 </div>
               </a>
             </div>
@@ -1838,9 +1841,9 @@
     <span class="back-to-top-arrow" aria-hidden="true">↑</span>
   </button>
 
-  <!-- Three.js CDN for 3D Spatial Cosmos Background -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <!-- Main Portfolio Interactive Engine (Cache-Busted) -->
-  <script src="assets/js/main.js?v=3.2" defer></script>
+  <script src="assets/js/main.js?v=4.1" defer></script>
+  <!-- Three.js CDN for 3D Spatial Cosmos Background (Non-Blocking Async) -->
+  <script id="three-cdn-script" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" async></script>
 </body>
 </html>

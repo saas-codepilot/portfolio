@@ -4,7 +4,9 @@
    Modern Web Guidance Tabs/Dialog/Lazy-Video/Background-Processing
    ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
+function initPortfolioEngine() {
+  if (document.body.dataset.engineReady === 'true') return;
+  document.body.dataset.engineReady = 'true';
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ------------------------------------------------------------------------
@@ -748,6 +750,12 @@ document.addEventListener('DOMContentLoaded', () => {
       frontCard.style.transform = '';
       frontCard.dataset.swipeExit = direction;
       delete frontCard.dataset.stackPos;
+      setTimeout(() => {
+        if (frontCard.dataset.swipeExit) {
+          delete frontCard.dataset.swipeExit;
+          frontCard.dataset.stackPos = 'hidden';
+        }
+      }, 340);
     }
 
     deckIndex += 1;
@@ -852,16 +860,30 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', () => syncMobileDeck(), { passive: true });
 
   /* ------------------------------------------------------------------------
-     10. UNIVERSAL "READ MORE / SHOW LESS" DISCLOSURES (`search-hidden-content`)
-         & FULL-SCREEN APP UI IMAGE LIGHTBOX (`dialog` & `light-dismiss-a-dialog`)
+     10. UNIVERSAL "READ MORE / READ LESS" DISCLOSURES (`search-hidden-content`)
+         & AI SPOKESPERSON LINE-CLAMP TOGGLE + IMAGE LIGHTBOX
      ------------------------------------------------------------------------ */
+  const spokespersonDesc = document.getElementById('spokesperson-desc');
+  const spokespersonBtn = document.getElementById('spokesperson-readmore-btn');
+  if (spokespersonDesc && spokespersonBtn) {
+    const labelSpan = spokespersonBtn.querySelector('.readmore-btn-text');
+    const arrowSpan = spokespersonBtn.querySelector('.readmore-btn-arrow');
+
+    spokespersonBtn.addEventListener('click', () => {
+      const expanded = spokespersonDesc.classList.toggle('is-expanded');
+      spokespersonBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      if (labelSpan) labelSpan.textContent = expanded ? 'Read Less' : 'Read More';
+      if (arrowSpan) arrowSpan.textContent = expanded ? '↑' : '↓';
+    });
+  }
+
   const readmoreButtons = document.querySelectorAll('[data-readmore-target]');
 
   function setReadmorePanelState(btn, panel, expanded) {
     const labelSpan = btn.querySelector('.readmore-btn-text');
     const arrowSpan = btn.querySelector('.readmore-btn-arrow');
     const moreLabel = btn.dataset.labelMore || 'Read More';
-    const lessLabel = btn.dataset.labelLess || 'Show Less';
+    const lessLabel = btn.dataset.labelLess || 'Read Less';
 
     if (expanded) {
       panel.removeAttribute('hidden');
@@ -881,8 +903,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const panel = targetId ? document.getElementById(targetId) : null;
     if (!panel) continue;
 
-    // Start collapsed with hidden="until-found" across viewports for a sleek, scannable layout
-    setReadmorePanelState(btn, panel, false);
+    // Start collapsed with hidden="until-found" on Mobile/Tablet (Desktop CSS keeps it visible)
+    setReadmorePanelState(btn, panel, window.innerWidth > 1024);
 
     btn.addEventListener('click', () => {
       const isCurrentlyExpanded = btn.getAttribute('aria-expanded') === 'true';
@@ -1101,11 +1123,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     9. ULTRA-LIGHT THREE.JS 3D SPATIAL COSMOS BACKGROUND
-        (Uses unlit MeshBasicMaterial wireframes + pixelRatio=1 for zero GPU lag)
+     12. ULTRA-LIGHT THREE.JS 3D SPATIAL COSMOS BACKGROUND
+         (Uses unlit MeshBasicMaterial wireframes + pixelRatio=1 for zero GPU lag)
      ------------------------------------------------------------------------ */
   const canvas = document.getElementById('webgl-canvas');
-  if (canvas && window.THREE) {
+  function initThreeCosmos() {
+    if (!canvas || !window.THREE || canvas.dataset.initialized) return;
+    canvas.dataset.initialized = 'true';
     const THREE = window.THREE;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
@@ -1222,4 +1246,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     animate();
   }
-});
+
+  if (window.THREE) {
+    initThreeCosmos();
+  } else {
+    const threeScript = document.getElementById('three-cdn-script');
+    if (threeScript) {
+      threeScript.addEventListener('load', initThreeCosmos, { once: true });
+    }
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initPortfolioEngine, { once: true });
+} else {
+  initPortfolioEngine();
+}
