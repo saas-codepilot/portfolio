@@ -442,7 +442,7 @@ function initPortfolioEngine() {
         const img = btn.dataset.img || '';
         const tech = (btn.dataset.tech || '').split(',').map((s) => s.trim()).filter(Boolean);
         const highlights = (btn.dataset.highlights || '').split('|').map((s) => s.trim()).filter(Boolean);
-        const url = btn.dataset.url || '#';
+        const url = btn.dataset.url;
 
         if (dialogTitle) dialogTitle.textContent = title;
         if (dialogCategory) dialogCategory.textContent = category;
@@ -462,7 +462,8 @@ function initPortfolioEngine() {
             .join('');
         }
         if (dialogLiveLink) {
-          dialogLiveLink.href = url;
+          dialogLiveLink.style.display = url ? '' : 'none';
+          dialogLiveLink.href = url || '#';
         }
 
         projectDialog.showModal();
@@ -695,7 +696,7 @@ function initPortfolioEngine() {
       grid.classList.add('is-deck-finished');
       if (deckCompleteBox) deckCompleteBox.hidden = false;
       if (deckCompleteTitle) {
-        deckCompleteTitle.textContent = `All ${total} Live Projects Explored!`;
+        deckCompleteTitle.textContent = `All ${total} Projects Explored!`;
       }
       if (deckCounterText) {
         deckCounterText.textContent = `Done (${total} / ${total})`;

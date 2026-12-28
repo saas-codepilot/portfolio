@@ -7,12 +7,12 @@ Personal portfolio of **Hannan Mustafa** — WordPress & Shopify Developer, AI S
 ## ✨ Key Highlights
 
 - **Spatial Neon Aurora 3D Glassmorphism UI:** Built with semantic HTML5, modern CSS (`content-visibility`, native `<dialog closedby="any">`, accessible `focusgroup` tabs), and a 60/120fps Three.js WebGL 3D background.
-- **9 Live International Websites & Shopify Stores:**
-  - [Elite Car Lift – UAE](https://elitecarlift.com/)
+- **9 Featured Client Websites & Shopify Stores:**
+  - Elite Car Lift – UAE (past project)
   - [Dimension Companies – USA](https://dimensioncompanies.com/)
   - [Burt Process Equipment – USA](https://burtprocess.com/)
   - [ColdSnow Co. – Miami Shopify Store](https://coldsnowco.com/)
-  - [MoonMart.ae – UAE Shopify Store](https://moonmart.ae/)
+  - MoonMart.ae – UAE Shopify Store (past project)
   - [Khaas Official – D2C Shopify Store](https://khaasofficial.store/)
   - [Nobel Scents & Gallery](https://nobelscentsgallery.com/)
   - [Legacy Qur'an Institute](https://legacyquraninstitute.com/)
@@ -26,7 +26,7 @@ Personal portfolio of **Hannan Mustafa** — WordPress & Shopify Developer, AI S
 
 - **Frontend:** HTML5, Modern CSS3, Vanilla ES6+ JavaScript, Three.js (`r128`)
 - **Media Optimization:** WebP screenshots (`~970 KB` total across 14 images) & fast-start H.264 MP4 reels (`~10.4 MB` total across 6 videos)
-- **Hosting:** Cloudflare Pages (Zero build step, static root deployment)
+- **Hosting:** Cloudflare Workers static assets (Zero build step, static root deployment)
 
 ---
 
