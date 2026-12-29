@@ -3,3 +3,6 @@ ai_work/
 bugs.mp4
 
 
+
+# Full-size source videos (compressed copies sit directly in assets/videos/)
+assets/videos/Video */

@@ -149,18 +149,9 @@ body {
 }
 
 /* ==========================================================================
-   3D THREE.JS CANVAS & ZERO-FILTER RADIAL AURORA GLOWS
+   ZERO-FILTER RADIAL AURORA GLOWS
    (Uses pure smooth radial-gradients instead of expensive CSS filter:blur(115px))
    ========================================================================== */
-#webgl-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-  pointer-events: none;
-}
-
 .aurora-backdrop {
   position: fixed;
   inset: 0;
@@ -173,6 +164,7 @@ body {
 }
 
 .aurora-orb {
+  opacity: 0.55;
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
@@ -484,14 +476,6 @@ section {
   position: relative;
 }
 
-/* MANDATORY (modern-web-guidance `defer-rendering-heavy-content`):
-   Apply content-visibility: auto paired with contain-intrinsic-size ONLY
-   to heavy sections strictly below the initial fold. */
-.heavy-section-deferred {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
-}
-
 .section-header {
   text-align: center;
   max-width: 760px;
@@ -607,20 +591,6 @@ section {
   margin: 18px 0 20px;
 }
 
-.typewriter-wrap {
-  display: inline-block;
-  min-width: 0;
-  min-height: 1.12em;
-  border-right: 3px solid var(--accent-cyan);
-  padding-right: 6px;
-  vertical-align: bottom;
-  animation: blinkCaret 0.85s step-end infinite;
-}
-
-@keyframes blinkCaret {
-  50% { border-color: transparent; }
-}
-
 .hero-lead {
   font-size: 1.12rem;
   color: var(--text-secondary);
@@ -637,7 +607,7 @@ section {
 
 .hero-stats-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 11px;
 }
 
@@ -653,16 +623,6 @@ section {
   justify-content: center;
 }
 
-.stat-glass-pill--highlight {
-  border-color: rgba(16, 185, 129, 0.45);
-  background: linear-gradient(145deg, rgba(6, 78, 59, 0.35) 0%, rgba(13, 20, 40, 0.78) 100%);
-}
-
-body.light-mode .stat-glass-pill--highlight {
-  background: linear-gradient(145deg, rgba(236, 253, 245, 0.96) 0%, rgba(255, 255, 255, 0.94) 100%);
-  border-color: rgba(16, 185, 129, 0.48);
-}
-
 .stat-number {
   display: block;
   font-family: var(--font-display);
@@ -670,15 +630,6 @@ body.light-mode .stat-glass-pill--highlight {
   font-weight: 800;
   color: var(--accent-cyan);
   line-height: 1.1;
-}
-
-.stat-number--crm {
-  font-size: 1.24rem;
-  color: #34d399;
-}
-
-body.light-mode .stat-number--crm {
-  color: #047857;
 }
 
 .stat-label {
@@ -1646,20 +1597,6 @@ body.light-mode .drift-feature-list li {
   margin-bottom: 16px;
 }
 
-.phone-notch {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 76px;
-  height: 18px;
-  border-radius: 99px;
-  background: rgba(2, 6, 23, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  z-index: 4;
-  pointer-events: none;
-}
-
 .phone-bezel video {
   width: 100%;
   height: 100%;
@@ -1668,9 +1605,8 @@ body.light-mode .drift-feature-list li {
 }
 
 .reel-type-badge {
-  position: absolute;
-  top: 36px;
-  left: 12px;
+  display: inline-block;
+  margin-bottom: 8px;
   padding: 4px 11px;
   border-radius: var(--radius-pill);
   background: rgba(2, 6, 23, 0.88);
@@ -1678,8 +1614,6 @@ body.light-mode .drift-feature-list li {
   color: var(--accent-cyan);
   font-size: 0.7rem;
   font-weight: 700;
-  z-index: 3;
-  pointer-events: none;
 }
 
 .reel-type-badge--product {
@@ -2715,12 +2649,7 @@ body.light-mode .ring-track {
   }
 
   .hero-stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .stat-glass-pill--highlight {
-    grid-column: 1 / -1;
+    gap: 8px;
   }
 
   .jawab-features-grid,
@@ -3194,15 +3123,7 @@ body.light-mode .ring-track {
     margin-bottom: 10px;
   }
 
-  .phone-notch {
-    width: 56px;
-    height: 14px;
-    top: 7px;
-  }
-
   .reel-type-badge {
-    top: 26px;
-    left: 8px;
     font-size: 0.62rem;
     padding: 3px 8px;
   }

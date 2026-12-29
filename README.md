@@ -6,7 +6,7 @@ Personal portfolio of **Hannan Mustafa** — WordPress & Shopify Developer, AI S
 
 ## ✨ Key Highlights
 
-- **Spatial Neon Aurora 3D Glassmorphism UI:** Built with semantic HTML5, modern CSS (`content-visibility`, native `<dialog closedby="any">`, accessible `focusgroup` tabs), and a 60/120fps Three.js WebGL 3D background.
+- **Spatial Neon Aurora 3D Glassmorphism UI:** Built with semantic HTML5, modern CSS (native `<dialog closedby="any">`, accessible `focusgroup` tabs).
 - **9 Featured Client Websites & Shopify Stores:**
   - Elite Car Lift – UAE (past project)
   - [Dimension Companies – USA](https://dimensioncompanies.com/)
@@ -18,14 +18,14 @@ Personal portfolio of **Hannan Mustafa** — WordPress & Shopify Developer, AI S
   - [Legacy Qur'an Institute](https://legacyquraninstitute.com/)
   - [Daily Learn Online](https://dailylearnonline.com/?i=1)
 - **Flagship AI-Engineered Desktop App — [Drift](https://github.com/saas-codepilot/Drift):** Windows cinematic ambient & real-time audio visualization application built with `C#`, `.NET 8`, `WPF`, `XAML`, `WebView2`, and `GitHub Actions CI/CD` (39+ visualizer presets & 1,600+ automated tests).
-- **AI Video & E-Commerce Creative Studio:** Showcases 6 consistent-character AI vertical reels (produced with **Google Flow**), bilingual English/Arabic AI product ad creatives, and an interactive 3-stage AI workflow explorer.
+- **Motion Graphics & AI Video:** Five 3D motion graphics reels in Urdu, two AI presenter videos, an Arabic-subtitled product ad, and English/Arabic product banners.
 
 ---
 
 ## 🚀 Tech Stack & Performance
 
-- **Frontend:** HTML5, Modern CSS3, Vanilla ES6+ JavaScript, Three.js (`r128`)
-- **Media Optimization:** WebP screenshots (`~970 KB` total across 14 images) & fast-start H.264 MP4 reels (`~10.4 MB` total across 6 videos)
+- **Frontend:** HTML5, Modern CSS3, Vanilla ES6+ JavaScript
+- **Media Optimization:** WebP screenshots (`~970 KB` total across 14 images) & fast-start H.264 MP4 reels (8 videos, loaded only on play)
 - **Hosting:** Cloudflare Workers static assets (Zero build step, static root deployment)
 
 ---

@@ -102,45 +102,6 @@ function initPortfolioEngine() {
   }
 
   /* ------------------------------------------------------------------------
-     2. HERO TYPEWRITER ENGINE
-     ------------------------------------------------------------------------ */
-  const typewriterEl = document.getElementById('typewriter');
-  const phrases = [
-    'High-Converting WordPress Sites',
-    'Scalable Shopify E-Commerce Stores',
-    'AI-Powered WhatsApp CRM Platforms',
-    'Google Flow AI Character Videos',
-    'AI Product Creatives & Ad Reels',
-    '4-Platform Social Media Growth',
-    '.NET 8 & AI-Engineered Desktop Apps'
-  ];
-  let phraseIdx = 0;
-  let charIdx = 0;
-  let isDeleting = false;
-
-  function runTypewriter() {
-    if (!typewriterEl) return;
-    const currentPhrase = phrases[phraseIdx];
-    typewriterEl.textContent = currentPhrase.slice(0, charIdx);
-
-    let delay = isDeleting ? 42 : 85;
-
-    if (!isDeleting && charIdx === currentPhrase.length) {
-      delay = 1900;
-      isDeleting = true;
-    } else if (isDeleting && charIdx === 0) {
-      isDeleting = false;
-      phraseIdx = (phraseIdx + 1) % phrases.length;
-      delay = 320;
-    } else {
-      charIdx += isDeleting ? -1 : 1;
-    }
-
-    setTimeout(runTypewriter, delay);
-  }
-  runTypewriter();
-
-  /* ------------------------------------------------------------------------
      3. ZERO-LAG rAF-THROTTLED 3D GLASS CARD TILT & SPECULAR GLARE
         (Caches bounding box on pointerenter to avoid layout thrashing)
      ------------------------------------------------------------------------ */
@@ -294,20 +255,6 @@ function initPortfolioEngine() {
   reducedMotionQuery.addEventListener('change', (ev) => {
     syncReducedMotionMedia(ev.matches);
   });
-
-  // Pause any playing videos inside deferred sections when skipped off-screen
-  // (modern-web-guidance `efficient-background-processing`: use capture: true)
-  document.addEventListener(
-    'contentvisibilityautostatechange',
-    (event) => {
-      if (event.skipped && event.target.matches('.heavy-section-deferred')) {
-        for (const vid of event.target.querySelectorAll('video')) {
-          if (!vid.paused) vid.pause();
-        }
-      }
-    },
-    { capture: true }
-  );
 
   // Feature-detect native media lazy loading on HTMLMediaElement.prototype
   const supportsLazyMedia = Object.hasOwn(HTMLMediaElement.prototype, 'loading');
@@ -476,37 +423,37 @@ function initPortfolioEngine() {
      ------------------------------------------------------------------------ */
   const simWorkflows = {
     character: {
-      stage1Title: '1. Google Flow Character Lock',
+      stage1Title: '1. Create the Presenter',
       stage1Body:
-        'Identity-locked character rig with consistent facial geometry, wardrobe variations (beige/black/navy/white thobe), and studio background depth.',
-      stage2Title: '2. Scene & Lip-Sync Synthesis',
+        'I design one presenter and keep the same face, style and outfits for the whole series.',
+      stage2Title: '2. Make the Video',
       stage2Body:
-        'High-retention educational script transformed into 1080×1920 vertical video with natural gestures, eye-contact, and dynamic word-by-word captions.',
-      stage3Title: '3. 4-Platform Social Growth',
+        'Your script becomes a vertical video with natural speech, gestures and captions.',
+      stage3Title: '3. Post It',
       stage3Body:
-        'Formatted, scheduled & managed across Instagram Reels, YouTube Shorts, TikTok, and Facebook Reels with SEO hooks & community engagement.'
+        'The finished video is prepared and scheduled for Instagram, YouTube, TikTok and Facebook.'
     },
     product: {
-      stage1Title: '1. Product & Pain-Point Hook',
+      stage1Title: '1. Plan the Ad',
       stage1Body:
-        'Visual problem-to-solution storyboard (e.g., EELHOE Ginger Essential Oil Serum) engineered to capture attention in the first 1.8 seconds.',
-      stage2Title: '2. AI Commercial & Subtitling',
+        'We choose the customer problem your product solves and open the video with it.',
+      stage2Title: '2. Make the Video',
       stage2Body:
-        'Photorealistic AI product macro shots paired with lifestyle talent, localized Arabic/English motion subtitles, and sonic branding.',
-      stage3Title: '3. High-ROAS Ad Deployment',
+        'AI product shots are combined with everyday scenes and English or Arabic subtitles.',
+      stage3Title: '3. Deliver the Files',
       stage3Body:
-        'Delivered in 9:16 vertical and 16:9 storefront formats ready for Meta Ads, TikTok Spark Ads, and Shopify product page embeds.'
+        'You get vertical and wide versions, ready for ads and product pages.'
     },
     shopify: {
-      stage1Title: '1. Brand Art Direction',
+      stage1Title: '1. Choose the Style',
       stage1Body:
-        'Luxury regional staging (e.g., MoonMart UAE & KSA) matching brand color psychology, skyline backdrops, and golden typography.',
-      stage2Title: '2. Bilingual Asset Generation',
+        'Colours, background and lettering are matched to your brand.',
+      stage2Title: '2. Create the Banners',
       stage2Body:
-        'Zero-shoot AI studio photography for skincare, smart gadgets, and kitchen appliances in both English (LTR) and Arabic (RTL) layouts.',
-      stage3Title: '3. Conversion Storefront Integration',
+        'Product images and banners are made without a photo shoot, in English or Arabic.',
+      stage3Title: '3. Add to Your Store',
       stage3Body:
-        'Compressed WebP hero banners integrated into custom Shopify themes for sub-2s Largest Contentful Paint (LCP) and higher checkout rates.'
+        'Images are compressed and placed in your Shopify theme so pages stay fast.'
     }
   };
 
@@ -621,9 +568,7 @@ function initPortfolioEngine() {
 
         if (
           response.ok &&
-          (result.success === 'true' ||
-            result.success === true ||
-            (result.message && result.message.toLowerCase().includes('activation')))
+          (result.success === 'true' || result.success === true)
         ) {
           showFormStatus(
             'success',
@@ -633,7 +578,7 @@ function initPortfolioEngine() {
         } else {
           showFormStatus(
             'error',
-            `✕ ${result.message || 'Could not send email right now. Please try again or use WhatsApp.'}`
+            '✕ Could not send email right now. Please try again or use WhatsApp.'
           );
         }
       } catch {
@@ -1318,140 +1263,6 @@ function initPortfolioEngine() {
     for (const el of revealTargets) {
       el.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
       revealObserver.observe(el);
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     12. ULTRA-LIGHT THREE.JS 3D SPATIAL COSMOS BACKGROUND
-         (Uses unlit MeshBasicMaterial wireframes + pixelRatio=1 for zero GPU lag)
-     ------------------------------------------------------------------------ */
-  const canvas = document.getElementById('webgl-canvas');
-  function initThreeCosmos() {
-    if (!canvas || !window.THREE || canvas.dataset.initialized) return;
-    canvas.dataset.initialized = 'true';
-    const THREE = window.THREE;
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(
-      60,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      1000
-    );
-    camera.position.z = 26;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: 'low-power'
-    });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(1);
-
-    const group = new THREE.Group();
-    scene.add(group);
-
-    const geometries = [
-      new THREE.IcosahedronGeometry(3.2, 0),
-      new THREE.OctahedronGeometry(2.6, 0),
-      new THREE.TorusGeometry(2.3, 0.5, 10, 28),
-      new THREE.IcosahedronGeometry(2.1, 0)
-    ];
-
-    const colors = [0x06b6d4, 0x8b5cf6, 0x3b82f6, 0x10b981];
-    const positions = [
-      [-15, 7, -4],
-      [16, 6, -6],
-      [-13, -9, -5],
-      [14, -8, -3]
-    ];
-
-    const meshes = [];
-    for (let i = 0; i < geometries.length; i++) {
-      const mat = new THREE.MeshBasicMaterial({
-        color: colors[i],
-        wireframe: true,
-        transparent: true,
-        opacity: 0.2
-      });
-      const mesh = new THREE.Mesh(geometries[i], mat);
-      mesh.position.set(positions[i][0], positions[i][1], positions[i][2]);
-      group.add(mesh);
-      meshes.push(mesh);
-    }
-
-    const particleCount = 140;
-    const posArray = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount * 3; i++) {
-      posArray[i] = (Math.random() - 0.5) * 68;
-    }
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-    const particleMat = new THREE.PointsMaterial({
-      size: 0.14,
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.45
-    });
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
-
-    let targetX = 0;
-    let targetY = 0;
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        targetX = (e.clientX / window.innerWidth - 0.5) * 2.0;
-        targetY = -(e.clientY / window.innerHeight - 0.5) * 2.0;
-      },
-      { passive: true }
-    );
-
-    window.addEventListener(
-      'resize',
-      () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      },
-      { passive: true }
-    );
-
-    let isTabVisible = !document.hidden;
-    document.addEventListener('visibilitychange', () => {
-      isTabVisible = !document.hidden;
-      if (isTabVisible && !reducedMotionQuery.matches) {
-        requestAnimationFrame(animate);
-      }
-    });
-
-    function animate() {
-      if (!isTabVisible) return;
-      if (!reducedMotionQuery.matches) {
-        requestAnimationFrame(animate);
-      }
-
-      group.rotation.y += 0.0012;
-      group.position.x += (targetX - group.position.x) * 0.035;
-      group.position.y += (targetY - group.position.y) * 0.035;
-
-      for (let i = 0; i < meshes.length; i++) {
-        meshes[i].rotation.x += 0.0025;
-        meshes[i].rotation.y += 0.003;
-      }
-
-      particles.rotation.y += 0.0003;
-      renderer.render(scene, camera);
-    }
-    animate();
-  }
-
-  if (window.THREE) {
-    initThreeCosmos();
-  } else {
-    const threeScript = document.getElementById('three-cdn-script');
-    if (threeScript) {
-      threeScript.addEventListener('load', initThreeCosmos, { once: true });
     }
   }
 }
