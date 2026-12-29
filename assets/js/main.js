@@ -1132,40 +1132,45 @@ function initPortfolioEngine() {
   const reelsPrevBtn = document.getElementById('reels-prev-btn');
   const reelsNextBtn = document.getElementById('reels-next-btn');
 
-  function pauseNonCenteredReelVideos() {
-    if (!reelsGrid) return;
-    const gridRect = reelsGrid.getBoundingClientRect();
-    for (const vid of reelsGrid.querySelectorAll('video')) {
-      if (vid.paused) continue;
-      const vidRect = vid.getBoundingClientRect();
-      const visibleWidth =
-        Math.min(vidRect.right, gridRect.right) -
-        Math.max(vidRect.left, gridRect.left);
-      if (visibleWidth < vidRect.width * 0.6) {
-        vid.pause();
-      }
-    }
-  }
-
-  if (reelsGrid) {
-    reelsGrid.addEventListener('scroll', pauseNonCenteredReelVideos, {
-      passive: true
-    });
-  }
-
   if (reelsGrid && reelsPrevBtn && reelsNextBtn) {
     reelsPrevBtn.addEventListener('click', () => {
-      for (const vid of reelsGrid.querySelectorAll('video')) {
-        if (!vid.paused) vid.pause();
-      }
       reelsGrid.scrollBy({ left: -240, behavior: 'smooth' });
     });
     reelsNextBtn.addEventListener('click', () => {
-      for (const vid of reelsGrid.querySelectorAll('video')) {
-        if (!vid.paused) vid.pause();
-      }
       reelsGrid.scrollBy({ left: 240, behavior: 'smooth' });
     });
+  }
+
+  // Video cards open the full video in a popup; without JS the link opens the file
+  const reelDialog = document.getElementById('reel-dialog');
+  const reelVideo = document.getElementById('reel-dialog-video');
+
+  if (reelsGrid && reelDialog && reelVideo) {
+    reelsGrid.addEventListener('click', (event) => {
+      const link = event.target.closest('a.phone-bezel');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      document.getElementById('reel-dialog-title').textContent = link.dataset.reelTitle;
+      document.getElementById('reel-dialog-desc').textContent = link.dataset.reelDesc;
+      reelVideo.poster = link.querySelector('img').src;
+      reelVideo.src = link.href;
+      reelDialog.showModal();
+      // If the browser blocks playback, the visitor can still press play
+      reelVideo.play().catch(() => {});
+    });
+
+    reelDialog.addEventListener('close', () => {
+      reelVideo.pause();
+      reelVideo.removeAttribute('src');
+      reelVideo.load();
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      reelDialog.addEventListener('click', (event) => {
+        // Every visible part is a child, so the dialog itself is only hit via the backdrop
+        if (event.target === reelDialog) reelDialog.close();
+      });
+    }
   }
 
   const backToTopBtn = document.getElementById('back-to-top');
