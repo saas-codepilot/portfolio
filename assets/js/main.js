@@ -1160,6 +1160,8 @@ function initPortfolioEngine() {
     });
 
     reelDialog.addEventListener('close', () => {
+      // close fires late, so the next video may already be open
+      if (reelDialog.open) return;
       reelVideo.pause();
       reelVideo.removeAttribute('src');
       reelVideo.load();

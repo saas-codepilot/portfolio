@@ -11,7 +11,7 @@ Personal portfolio of **Hannan Mustafa** — WordPress & Shopify Developer, AI S
   - Elite Car Lift – UAE (past project)
   - [Dimension Companies – USA](https://dimensioncompanies.com/)
   - [Burt Process Equipment – USA](https://burtprocess.com/)
-  - [ColdSnow Co. – Miami Shopify Store](https://coldsnowco.com/)
+  - ColdSnow Co. – Miami Shopify Store (store reopening soon)
   - MoonMart.ae – UAE Shopify Store (past project)
   - [Khaas Official – D2C Shopify Store](https://khaasofficial.store/)
   - [Nobel Scents & Gallery](https://nobelscentsgallery.com/)

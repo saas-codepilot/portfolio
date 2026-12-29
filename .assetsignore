@@ -10,3 +10,7 @@ package-lock.json
 setup-domain.js
 node_modules/
 README.md
+worker.js
+.claude/
+portfolio/
+photo_*.jpeg
