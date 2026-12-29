@@ -18,14 +18,14 @@ Personal portfolio of **Hannan Mustafa** — WordPress & Shopify Developer, AI S
   - [Legacy Qur'an Institute](https://legacyquraninstitute.com/)
   - [Daily Learn Online](https://dailylearnonline.com/?i=1)
 - **Flagship AI-Engineered Desktop App — [Drift](https://github.com/saas-codepilot/Drift):** Windows cinematic ambient & real-time audio visualization application built with `C#`, `.NET 8`, `WPF`, `XAML`, `WebView2`, and `GitHub Actions CI/CD` (39+ visualizer presets & 1,600+ automated tests).
-- **Motion Graphics & AI Video:** Five 3D motion graphics reels in Urdu, two AI presenter videos, an Arabic-subtitled product ad, and English/Arabic product banners.
+- **Motion Graphics & AI Video:** Four 3D motion graphics reels in Urdu, an AI presenter video, an Arabic-subtitled product ad, and English/Arabic product banners.
 
 ---
 
 ## 🚀 Tech Stack & Performance
 
 - **Frontend:** HTML5, Modern CSS3, Vanilla ES6+ JavaScript
-- **Media Optimization:** WebP screenshots (`~970 KB` total across 14 images) & fast-start H.264 MP4 reels (8 videos, loaded only on play)
+- **Media Optimization:** WebP screenshots (`~970 KB` total across 14 images) & fast-start H.264 MP4 reels (6 videos, loaded only on play)
 - **Hosting:** Cloudflare Workers static assets (Zero build step, static root deployment)
 
 ---
